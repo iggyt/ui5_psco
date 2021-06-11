@@ -1,0 +1,37 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:l="sap.ui.layout"
+xmlns:form="sap.ui.layout.form"
+xmlns:f="sap.f"
+xmlns:core="sap.ui.core">
+   <Dialog 
+		id="notificationDialog" 
+		title="{i18n>Projektinformationen}" 
+		type="Standard" 
+		class="sapUiContentPadding" 
+		initialFocus="serialInput">
+       <content>
+            <ObjectHeader title="{projpost1}" >
+                <ObjectAttribute title = "{i18n>Projektdefinition}" text="{pspid}"/>
+                <ObjectAttribute title="{i18n>Projektstart}" text="{path: 'pstrt', type:'sap.ui.model.odata.type.Date'}"/>
+                <ObjectAttribute title = "{i18n>Projektende}" text= "{path: 'pende', type:'sap.ui.model.odata.type.Date'}"/>
+            </ObjectHeader>
+            
+			<List
+				items="{path: 'to_partners'}"
+				headerText="Partner" >
+				<StandardListItem title="{vtext} {parname}" />
+			</List>
+
+    <!--       <ObjectHeader title="Projektakte" />-->
+    <!--       <Link-->
+				<!--text="Zur Projektakte"-->
+				<!--target="_blank"-->
+				<!--href="https://s4t.desma.biz/sap/bc/ui5_ui5/tfrmux/records/index.html"/>-->
+
+       </content>
+      <beginButton>
+         <Button text="Ok" press=".onDetailsOkPressed" type= "Emphasized" />
+      </beginButton>
+   </Dialog>
+</core:FragmentDefinition>

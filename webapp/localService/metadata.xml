@@ -1,0 +1,162 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value"><edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value"><edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/></edmx:Reference>
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="./IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value"><edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZUI5SRV_PS_CONFIRMATION_CDS_SRV" xml:lang="de"
+			sap:schema-version="1">
+			<EntityType Name="ZPSUI5SRVCONFType" sap:label="Rückmeldungen auf Vorgänge" sap:content-version="1">
+				<Key><PropertyRef Name="aufpl"/><PropertyRef Name="aplzl"/><PropertyRef Name="pernr"/><PropertyRef Name="rueck"/><PropertyRef Name="rmzhl"/></Key><Property Name="aufpl" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Plannummer Vorgänge"
+					sap:quickinfo="Plannummer zu Vorgängen im Auftrag"/><Property Name="aplzl" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Allgemeiner Zähler des Auftrags"/><Property Name="pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Personalnummer"/><Property Name="rueck" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Rückmeldung"
+					sap:quickinfo="Rückmeldenummer des Vorgangs"/><Property Name="rmzhl" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Zähler der Rückmeldung"/><Property Name="ersda" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Erfassungsdatum"
+					sap:quickinfo="Erfassungsdatum der Rückmeldung"/><Property Name="erzet" Type="Edm.Time" Precision="0" sap:label="Erfassungszeit" sap:quickinfo="Erfassungszeit der Rückmeldung"/><Property Name="ernam" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Erfasst von Benutzer"
+					sap:quickinfo="Benutzer, der die Rückmeldung erfasst hat"/><Property Name="ltxa1" Type="Edm.String" MaxLength="40" sap:label="Rückmeldetext"/><Property Name="ofmnw" Type="Edm.Decimal" Precision="7" Scale="1" sap:unit="ofmne" sap:label="Restarbeit"/><Property Name="ofmne" Type="Edm.String" MaxLength="3" sap:label="Einheit Restarbeit" sap:quickinfo="Mengeneinheit für Restarbeit"
+					sap:semantics="unit-of-measure"/><Property Name="leknw" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Keine Restarbeit"
+					sap:quickinfo="Kennzeichen: Keine Restarbeit erwartet"/><Property Name="odaur" Type="Edm.Decimal" Precision="5" Scale="1" sap:unit="odaue" sap:label="Restdauer" sap:quickinfo="Restdauer Vorgang"/><Property Name="odaue" Type="Edm.String" MaxLength="3" sap:label="Einheit Restdauer" sap:semantics="unit-of-measure"/><Property Name="satza" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Satzart"
+					sap:quickinfo="Satzart der Rückmeldung"/><Property Name="aueru" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Endrückmeldung"
+					sap:quickinfo="Teil-/Endrückmeldung"/><Property Name="txtsp" Type="Edm.String" MaxLength="2" sap:label="Sprachenschlüssel"/><Property Name="aufnr" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Auftrag" sap:quickinfo="Auftragsnummer"/><Property Name="vornr" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Vorgang" sap:quickinfo="Vorgangsnummer"/><Property Name="conftext" Type="Edm.String" MaxLength="1024" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/></EntityType>
+			<EntityType Name="ZPSUI5SRVOPSType" sap:label="Offene Vorgänge" sap:content-version="1">
+				<Key><PropertyRef Name="aufpl"/><PropertyRef Name="aplzl"/><PropertyRef Name="pernr"/></Key><Property Name="aufpl" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Plannummer Vorgänge"
+					sap:quickinfo="Plannummer zu Vorgängen im Auftrag"/><Property Name="aplzl" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Allgemeiner Zähler des Auftrags"/><Property Name="pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Personalnummer"/><Property Name="pspid" Type="Edm.String" MaxLength="24" sap:display-format="UpperCase" sap:label="Projektdefinition"/><Property Name="pspnr" Type="Edm.String" MaxLength="24" sap:display-format="NonNegative" sap:label="Projektdef."
+					sap:quickinfo="Projekt (intern)"/><Property Name="objnr" Type="Edm.String" MaxLength="22" sap:display-format="UpperCase" sap:label="Objektnummer"/><Property Name="projpost1" Type="Edm.String" MaxLength="40" sap:label="Bezeichnung" sap:quickinfo="PS: Kurzbeschreibung (erste Textzeile)"/><Property Name="prpspost1" Type="Edm.String" MaxLength="40" sap:label="Bezeichnung" sap:quickinfo="PS: Kurzbeschreibung (erste Textzeile)"/><Property Name="pstrt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="EckStart"
+					sap:quickinfo="Eckstarttermin PSP-Element"/><Property Name="pende" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="EckEnde"
+					sap:quickinfo="Eckendtermin PSP-Element"/><Property Name="pdaur" Type="Edm.Decimal" Precision="5" Scale="1" sap:unit="peinh" sap:label="EckDauer"
+					sap:quickinfo="Dauer Ecktermine PSP-Element"/><Property Name="peinh" Type="Edm.String" MaxLength="3" sap:label="Einheit" sap:quickinfo="Einheit für die Dauer Ecktermine PSP-Element"
+					sap:semantics="unit-of-measure"/><Property Name="aufnr" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Auftrag" sap:quickinfo="Auftragsnummer"/><Property Name="vornr" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Vorgang" sap:quickinfo="Vorgangsnummer"/><Property Name="ltxa1" Type="Edm.String" MaxLength="40" sap:label="Kurztext Vorgang"/><Property Name="ltxa2" Type="Edm.String" MaxLength="40" sap:label="Vorgangsbeschr." sap:quickinfo="Vorgangsbeschreibung: 2. Textzeile"/><Property Name="rueck" Type="Edm.String" MaxLength="10" sap:display-format="NonNegative" sap:label="Rückmeldung"
+					sap:quickinfo="Rückmeldenummer des Vorgangs"/><Property Name="arbpl" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Arbeitsplatz"/><Property Name="ktext" Type="Edm.String" MaxLength="40" sap:label="Bezeichnung" sap:quickinfo="Kurzbezeichnung"/><Property Name="projn" Type="Edm.String" MaxLength="24" sap:display-format="NonNegative" sap:label="PSP-Element"
+					sap:quickinfo="Projektstrukturplanelement (PSP-Element)"/><Property Name="arbei" Type="Edm.Decimal" Precision="7" Scale="1" sap:unit="arbeh" sap:label="Arbeit" sap:quickinfo="Arbeit des Vorgangs"/><Property Name="arbeh" Type="Edm.String" MaxLength="3" sap:label="Einheit Arbeit" sap:quickinfo="Einheit der Arbeit"
+					sap:semantics="unit-of-measure"/><Property Name="dauno" Type="Edm.Decimal" Precision="5" Scale="1" sap:unit="daune" sap:label="Dauer normal"
+					sap:quickinfo="Normale Vorgangsdauer"/><Property Name="daune" Type="Edm.String" MaxLength="3" sap:label="Einheit Dauer nor." sap:quickinfo="Einheit Dauer normal"
+					sap:semantics="unit-of-measure"/><Property Name="fsavd" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Frühestes Startdatum"
+					sap:quickinfo="Frühester terminierter Start: Durchführen (Datum)"/><Property Name="fsedd" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Frühestes Endedatum"
+					sap:quickinfo="Frühestes terminiertes Ende: Durchführen (Datum)"/><Property Name="ssavd" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Spätestes Startdatum"
+					sap:quickinfo="Spätester terminierter Start: Durchführen (Datum)"/><Property Name="ssedd" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Spätestes Endedatum"
+					sap:quickinfo="Spätestes terminiertes Ende: Durchführen (Datum)"/><Property Name="posid" Type="Edm.String" MaxLength="24" sap:display-format="UpperCase" sap:label="PSP-Element"
+					sap:quickinfo="Projektstrukturplanelement (PSP-Element)"/><Property Name="init" Type="Edm.String" MaxLength="1"/><Property Name="akti" Type="Edm.String" MaxLength="1"/><Property Name="inac" Type="Edm.String" MaxLength="1"/><NavigationProperty Name="to_confirmations" Relationship="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_969AB5E2BC0882130BC08DA2D49981BA"
+					FromRole="FromRole_assoc_969AB5E2BC0882130BC08DA2D49981BA" ToRole="ToRole_assoc_969AB5E2BC0882130BC08DA2D49981BA"/><NavigationProperty Name="to_partners" Relationship="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_5CB57D62F7CD52272FA5153126397A48"
+					FromRole="FromRole_assoc_5CB57D62F7CD52272FA5153126397A48" ToRole="ToRole_assoc_5CB57D62F7CD52272FA5153126397A48"/><NavigationProperty Name="to_pstexts" Relationship="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"
+					FromRole="FromRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3" ToRole="ToRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"/></EntityType>
+			<EntityType Name="ZPSUI5SRVPROJPARTNERType" sap:label="Partner zum Projekt" sap:content-version="1">
+				<Key><PropertyRef Name="aufpl"/><PropertyRef Name="aplzl"/><PropertyRef Name="pernr"/><PropertyRef Name="objnr"/><PropertyRef Name="parvw"/><PropertyRef Name="counter"/></Key><Property Name="aufpl" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Plannummer Vorgänge"
+					sap:quickinfo="Plannummer zu Vorgängen im Auftrag"/><Property Name="aplzl" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Allgemeiner Zähler des Auftrags"/><Property Name="pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Personalnummer"/><Property Name="objnr" Type="Edm.String" Nullable="false" MaxLength="22" sap:display-format="UpperCase" sap:label="Objektnummer"/><Property Name="parvw" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Partnerrolle"/><Property Name="counter" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Counter zur Unterscheidung 6-stellig"/><Property Name="parnr" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Partner"/><Property Name="projn" Type="Edm.String" MaxLength="24" sap:display-format="NonNegative" sap:label="PSP-Element"
+					sap:quickinfo="Projektstrukturplanelement (PSP-Element)"/><Property Name="psphi" Type="Edm.String" MaxLength="24" sap:display-format="NonNegative" sap:label="Lfd. Projektnr."
+					sap:quickinfo="Laufende Nummer des zugehörenden Projektes"/><Property Name="pspnr" Type="Edm.String" MaxLength="24" sap:display-format="NonNegative" sap:label="Projektdef."
+					sap:quickinfo="Projekt (intern)"/><Property Name="pspid" Type="Edm.String" MaxLength="24" sap:display-format="UpperCase" sap:label="Projektdefinition"/><Property Name="vtext" Type="Edm.String" MaxLength="20" sap:label="Bezeichnung"/><Property Name="parname" Type="Edm.String" MaxLength="35" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/></EntityType>
+			<EntityType Name="ZPSUI5SRVTEXTSType" sap:label="Rückmeldungen auf Vorgänge" sap:content-version="1">
+				<Key><PropertyRef Name="npaufpl"/><PropertyRef Name="npaplzl"/><PropertyRef Name="pernr"/><PropertyRef Name="nptxtky"/></Key><Property Name="npaufpl" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="NonNegative" sap:label="Plannummer Vorgänge"
+					sap:quickinfo="Plannummer zu Vorgängen im Auftrag"/><Property Name="npaplzl" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Zähler"
+					sap:quickinfo="Interner Zähler"/><Property Name="pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Personalnummer"/><Property Name="nptxtky" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="Textnummer"
+					sap:quickinfo="Interne Textnummer (12-stellig)"/><Property Name="pstext" Type="Edm.String" MaxLength="1024" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+					sap:filterable="false"/></EntityType>
+			<Association Name="assoc_5CB57D62F7CD52272FA5153126397A48" sap:content-version="1"><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVOPSType" Multiplicity="1" Role="FromRole_assoc_5CB57D62F7CD52272FA5153126397A48"/><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVPROJPARTNERType" Multiplicity="*" Role="ToRole_assoc_5CB57D62F7CD52272FA5153126397A48"/></Association>
+			<Association Name="assoc_1E0044102CC2F4AAEEF27FC79CCA44F3" sap:content-version="1"><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVOPSType" Multiplicity="1" Role="FromRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"/><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVTEXTSType" Multiplicity="*" Role="ToRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"/></Association>
+			<Association Name="assoc_969AB5E2BC0882130BC08DA2D49981BA" sap:content-version="1"><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVOPSType" Multiplicity="1" Role="FromRole_assoc_969AB5E2BC0882130BC08DA2D49981BA"/><End Type="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVCONFType" Multiplicity="*" Role="ToRole_assoc_969AB5E2BC0882130BC08DA2D49981BA"/></Association>
+			<EntityContainer Name="ZUI5SRV_PS_CONFIRMATION_CDS_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true"
+				sap:supported-formats="atom json xlsx"><EntitySet Name="ZPSUI5SRVCONF" EntityType="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVCONFType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZPSUI5SRVOPS" EntityType="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVOPSType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZPSUI5SRVPROJPARTNER" EntityType="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVPROJPARTNERType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZPSUI5SRVTEXTS" EntityType="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZPSUI5SRVTEXTSType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/>
+				<AssociationSet Name="assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"
+					Association="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_1E0044102CC2F4AAEEF27FC79CCA44F3" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="ZPSUI5SRVOPS" Role="FromRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"/><End EntitySet="ZPSUI5SRVTEXTS" Role="ToRole_assoc_1E0044102CC2F4AAEEF27FC79CCA44F3"/></AssociationSet>
+				<AssociationSet Name="assoc_969AB5E2BC0882130BC08DA2D49981BA"
+					Association="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_969AB5E2BC0882130BC08DA2D49981BA" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="ZPSUI5SRVOPS" Role="FromRole_assoc_969AB5E2BC0882130BC08DA2D49981BA"/><End EntitySet="ZPSUI5SRVCONF" Role="ToRole_assoc_969AB5E2BC0882130BC08DA2D49981BA"/></AssociationSet>
+				<AssociationSet Name="assoc_5CB57D62F7CD52272FA5153126397A48"
+					Association="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.assoc_5CB57D62F7CD52272FA5153126397A48" sap:creatable="false" sap:updatable="false"
+					sap:deletable="false" sap:content-version="1"><End EntitySet="ZPSUI5SRVOPS" Role="FromRole_assoc_5CB57D62F7CD52272FA5153126397A48"/><End EntitySet="ZPSUI5SRVPROJPARTNER" Role="ToRole_assoc_5CB57D62F7CD52272FA5153126397A48"/></AssociationSet>
+			</EntityContainer>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm"
+				Target="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZUI5SRV_PS_CONFIRMATION_CDS_SRV_Entities">
+				<Annotation Term="Aggregation.ApplySupported">
+					<Record>
+						<PropertyValue Property="Transformations">
+							<Collection>
+								<String>aggregate</String>
+								<String>groupby</String>
+								<String>filter</String>
+							</Collection>
+						</PropertyValue><PropertyValue Property="Rollup" EnumMember="None"/></Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm"
+				Target="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZUI5SRV_PS_CONFIRMATION_CDS_SRV_Entities/ZPSUI5SRVCONF">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>conftext</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>conftext</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm"
+				Target="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZUI5SRV_PS_CONFIRMATION_CDS_SRV_Entities/ZPSUI5SRVPROJPARTNER">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>parname</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>parname</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm"
+				Target="ZUI5SRV_PS_CONFIRMATION_CDS_SRV.ZUI5SRV_PS_CONFIRMATION_CDS_SRV_Entities/ZPSUI5SRVTEXTS">
+				<Annotation Term="Capabilities.FilterRestrictions">
+					<Record>
+						<PropertyValue Property="NonFilterableProperties">
+							<Collection>
+								<PropertyPath>pstext</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+				<Annotation Term="Capabilities.SortRestrictions">
+					<Record>
+						<PropertyValue Property="NonSortableProperties">
+							<Collection>
+								<PropertyPath>pstext</PropertyPath>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZUI5SRV_PS_CONFIRMATION_CDS_SRV/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZUI5SRV_PS_CONFIRMATION_CDS_SRV/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

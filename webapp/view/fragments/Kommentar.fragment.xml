@@ -1,0 +1,58 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:f="sap.ui.layout.form"
+   xmlns:core="sap.ui.core" 
+   xmlns:l="sap.ui.layout">
+	<Dialog
+		title="{i18n>PSText}"
+		validationError="handleValidationError"
+		validationSuccess="handleValidationSuccess">
+		<content>
+			<f:Form editable="true">
+				<f:layout>
+					<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
+						emptySpanM="1" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+				</f:layout>
+				<f:formContainers>
+					<f:FormContainer>
+						<f:formElements>
+							<f:FormElement label="Nachricht" class="sapUiTinyMargin">
+								<f:fields>
+									<TextArea 
+										id="psText"
+										required="true"
+										valueLiveUpdate="true"
+										value="{
+										path: 'confirmView>/pstext',
+										type:'sap.ui.model.odata.type.String',
+										constraints: {nullable : false}}" 
+										rows="4"
+										change="onChangeComment"				
+									/>
+								</f:fields>
+							</f:FormElement>
+						</f:formElements>
+					</f:FormContainer>
+				</f:formContainers>
+			</f:Form>
+			<!--<VBox class="sapUiResponsiveMargin">-->
+			<!--	<Text text="Nachricht" wrapping="true" class="sapUiTinyMargin" />-->
+			<!--	<TextArea -->
+			<!--	    id="psText"-->
+			<!--		required="true"-->
+			<!--		valueLiveUpdate="true"-->
+			<!--		width="25rem"-->
+			<!--		value="{confirmView>/pstext}"-->
+			<!--		rows="4"/>-->
+			<!--</VBox>-->
+		</content>
+
+		<beginButton>
+		 	<Button text="{i18n>PSTextsave}" press="saveComments" enabled="{confirmView>/saveComment}" type="Emphasized"/>		 				
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>cancel}" press="cancelComments" type="Emphasized"/>
+		</endButton>
+
+	</Dialog>
+</core:FragmentDefinition>
