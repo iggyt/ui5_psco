@@ -44,7 +44,7 @@
       "path": "/sap/opu/odata",
       "target": {
         "type": "destination",
-        "name":  "TR1_ABAP",
+        "name": "TR1_ABAP",
         "entryPath": "/sap/opu/odata"
       },
       "description": "iXLOG TR1 Mandant 900"

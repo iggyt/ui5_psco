@@ -29,26 +29,27 @@ id="fragment1">
 									/>
 								</f:fields>
 							</f:FormElement>
-							<f:FormElement label="{i18n>Leistungsart}" class="sapUiTinyMargin" visible="false">
+							<f:FormElement label="{i18n>Leistungsart}" class="sapUiTinyMargin">
 								<f:fields>
-									<Input 
-										class="sapUiTinyMargin"
-										width="10rem"
-										value="{
-											path: 'confirmView>/Lstar'}"
-										required="true" 
-										change="onChange"
-										showValueHelp="true"
-										valueHelpOnly="true"
-										valueHelpRequest="handleValueHelp"
-									/>
+									<ComboBox
+										id="combobox"
+										class="sapUiTinyMargin"										
+										width="20rem"
+										items="{
+											path: '/ZPSUI5SRVActtypeSet',
+											sorter: { path: 'lstar' }
+										}"
+										selectionChange="handleConfirm"
+										value="{path: 'confirmView>/Lstar'}"
+									>
+										<core:Item key="{lstar}" text="{lstar_description}"/>
+									</ComboBox>
 								</f:fields>
 							</f:FormElement>
 							<f:FormElement label="{i18n>note}" class="sapUiTinyMargin">
 								<f:fields>
 								<Input
 									class="sapUiTinyMargin"
-									
 									width="25rem"
 									value="{ 
 										path: 'confirmView>/ltxa1', 
@@ -69,10 +70,12 @@ id="fragment1">
 			</f:Form>
 		</content>
 		
-		<Table id="cats"
+		<Table 
+			id="cats"
 			items="{
 				path: 'to_catstimes'
-			}">
+			}"
+			updateFinished=".onUpdateFinished">
 		<headerToolbar>
 			<OverflowToolbar>
 				<content>

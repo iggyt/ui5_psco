@@ -36,14 +36,17 @@ sap.ui.define([
 				saveEnabled : false,
 				saveComment : false
 			});
+			
 			this.getRouter().getRoute("confirm").attachPatternMatched(this._onObjectMatched, this);
 			
 			this.setModel(oViewModel, "confirmView");
 			this.getOwnerComponent().getModel().metadataLoaded().then(this._onMetadataLoaded.bind(this));
 			var messageManager = sap.ui.getCore().getMessageManager();
             messageManager.registerObject(this.getView(), true);
-			
+           
+
 		},
+		
 
 		toCats: function (oEvent) {
 			if (!this._oCatsDialog) {
@@ -68,6 +71,10 @@ sap.ui.define([
        saveCats: function () {
             this.getView().getModel("confirmView").setProperty("/saveEnabled", false);
             this.getView().getModel("confirmView").setProperty("/busy", true);
+            
+            
+            
+            
             var catshours = {
                 ltxa1: this.getModel("confirmView").getProperty("/ltxa1"),
                 catshours: this.getModel("confirmView").getProperty("/catshours"),
@@ -78,8 +85,10 @@ sap.ui.define([
                 pernr: this.getView().getBindingContext().getProperty("pernr"),
                 vornr: this.getView().getBindingContext().getProperty("vornr"),
                 erstm: this.getView().getBindingContext().getProperty("erstm"),
-                ersda: this.getView().getBindingContext().getProperty("ersda")
+                ersda: this.getView().getBindingContext().getProperty("ersda"),
+                lstar: this.getView().getBindingContext().getProperty("lstar")
             };
+
             var oContext = this.getView().getBindingContext();
             var oModel = this.getView().getModel();
             oModel.createEntry("/ZPSUI5SRVCATS", {
@@ -106,24 +115,18 @@ sap.ui.define([
        
             this._oCatsDialog.close();
             this.getModel("confirmView").setProperty("/ltxa1", "");
-            this.getModel("confirmView").setProperty("/catshours", "");
+            this.getModel("confirmView").setProperty("/catshours", "");  
             this.getView().getModel("confirmView").setProperty("/busy", false);
         },
-        
-		handleValueHelp : function() {
-			if (!this._oValueHelpDialogLS) {
-				var fragmentLstar = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.ValueHelp",this);
-				this._oValueHelpDialogLS = fragmentLstar;
-				this.getView().addDependent(this._oValueHelpDialogLS);
-			}
-			this._oValueHelpDialogLS.open();
-			this._oValueHelpDialogLS.getBinding("items").filter([]);
-		},
-        
+
 	    handleConfirm : function (oEvent) {
-			var lstar = oEvent.getParameter("selectedItem").getBindingContext().getProperty("Lstar");
+            var raufpl = oEvent.getParameter("selectedItem").getBindingContext().getProperty("raufpl");
+			console.log(raufpl);
+			var lstar = oEvent.getParameter("selectedItem").getBindingContext().getProperty("lstar");
+			var lstard = oEvent.getParameter("selectedItem").getBindingContext().getProperty("lstar_description");
+			var Lstar =  lstard + ' - ' + lstar;
 			var oContext = this.getView().getBindingContext();
-			this.getModel("confirmView").setProperty("/Lstar", lstar, oContext);
+			this.getModel("confirmView").setProperty("/Lstar", Lstar, oContext);
 	    },
 	    
 		saveEntries: function (oEvent) {
@@ -138,7 +141,8 @@ sap.ui.define([
     			ersda: this.getView().getBindingContext().getProperty("ersda"),
     			erzet: this.getView().getBindingContext().getProperty("erzet"),
     			odaur: this.getView().getBindingContext().getProperty("odaur"),
-    			aueru: this.getView().getBindingContext().getProperty("aueru")
+    			aueru: this.getView().getBindingContext().getProperty("aueru"),
+    			lstar: this.getView().getBindingContext().getProperty("lstar")
 		    };
      		var oContext = this.getView().getBindingContext();	
 			var oModel = this.getView().getModel();
@@ -313,18 +317,7 @@ sap.ui.define([
                     });
                 });
         },
-        
-        
-        
-		// changeInfoC : function (){
-		// 	if (!this._oUsr00) {
-		// 		var fragment = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.InfoOPConf",this);
-		// 		this._oUsr00 = fragment;
-		// 		this.getView().addDependent(this._oUsr00);
-		// 	}
-		// 	this._oUsr00.open();
-		// },
-		
+   
 		onClose : function () {
 			this._oUsr00.close();
 			this.getModel().resetChanges();

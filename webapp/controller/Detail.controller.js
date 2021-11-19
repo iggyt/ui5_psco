@@ -26,6 +26,8 @@ sap.ui.define([
 				aktiv : false
 			});
 			
+
+			
 			this.getRouter().getRoute("object").attachPatternMatched(this._onObjectMatched, this);
 			this.getRouter().getRoute("noData").attachPatternMatched(this._onNoData, this);
 			this.setModel(oViewModel, "detailView");
