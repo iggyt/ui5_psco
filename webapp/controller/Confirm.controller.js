@@ -7,8 +7,9 @@ sap.ui.define([
     "sap/m/MessageBox",
 	"../model/formatter",
 	"../model/CustomDecimalFormat",
+	"sap/ui/core/Fragment",
 	"sap/m/library"
-], function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter, CustomDecimalFormat, mobileLibrary) {
+], function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter, CustomDecimalFormat, Fragment, mobileLibrary) {
 	"use strict";
 
 	return BaseController.extend("com.ixlog.ui5pscdsconfirmation.controller.Confirm", {
@@ -54,8 +55,36 @@ sap.ui.define([
 				this._oCatsDialog = fragment;
 				this.getView().addDependent(this._oCatsDialog);
 			}
+			var viewData = this.getView().getBindingContext().getObject();
+			var aufpl = viewData.aufpl;
+			var aplzl = viewData.aplzl;
+			this._filterActivityCombo({
+				aufpl: aufpl,
+				aplzl: aplzl
+			});
 			this._oCatsDialog.open();
 			return this._oCatsDialog;
+		},
+		
+		_filterActivityCombo: function(filterData) {
+			var viewModel = this.getView().getModel("confirmView");
+			var activityTypeCombo = sap.ui.getCore().byId("combobox");
+			var activityTypeListBinding = activityTypeCombo.getBinding("items");
+			activityTypeListBinding.filter(new Filter({
+				filters: [
+					new Filter({path: "raufpl", operator: "EQ", value1: filterData.aufpl}),
+					new Filter({path: "raplzl", operator: "EQ", value1: filterData.aplzl})
+				],
+				and: true
+			}), "Application");
+			activityTypeListBinding.attachEventOnce("change", function(event) {
+				var defaultObject = activityTypeListBinding.getContexts().map(function(context) {
+					return context.getObject();
+				}).find(function(object) {
+					return object.default;
+				});
+				viewModel.setProperty("/Lstar", defaultObject.lstar);
+			});
 		},
 		
         onComment: function () {

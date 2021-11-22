@@ -40,7 +40,7 @@ id="fragment1">
 											sorter: { path: 'lstar' }
 										}"
 										selectionChange="handleConfirm"
-										value="{path: 'confirmView>/Lstar'}"
+										selectedKey="{path: 'confirmView>/Lstar'}"
 									>
 										<core:Item key="{lstar}" text="{lstar_description}"/>
 									</ComboBox>
