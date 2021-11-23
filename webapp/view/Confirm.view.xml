@@ -1,102 +1,56 @@
-<mvc:View
-	controllerName="com.ixlog.ui5pscdsconfirmation.controller.Confirm"
-	xmlns="sap.m"
-	xmlns:semantic="sap.f.semantic"
-	xmlns:footerbar="sap.ushell.ui.footerbar"
-	xmlns:mvc="sap.ui.core.mvc"
-    xmlns:core="sap.ui.core" 
-    xmlns:tnt="sap.tnt"
-    xmlns:commons="sap.suite.ui.commons">
+<mvc:View controllerName="com.ixlog.ui5pscdsconfirmation.controller.Confirm" xmlns="sap.m" xmlns:semantic="sap.f.semantic"
+	xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt"
+	xmlns:commons="sap.suite.ui.commons">
 	<semantic:SemanticPage>
 		<semantic:titleHeading>
 			<Title text="Vorgang"/>
 		</semantic:titleHeading>
 		<semantic:headerContent>
-            <FlexBox class="sapUiTinyMarginBottom">
-                <Button text="{i18n>Endrückmeldung}" press="saveEntries" type="Emphasized"  enabled="{= ${akti} === 'X' }" class="sapUiTinyMarginEnd"/>
-                <Button icon="sap-icon://time-account" press="toCats" type="Emphasized" enabled="{= ${akti} === 'X' }" class="sapUiTinyMarginEnd"/>
-                <Button icon="sap-icon://comment" press="onComment" class="sapUiTinyMarginEnd"/>
+			<FlexBox class="sapUiTinyMarginBottom">
+				<Button text="{i18n>Endrückmeldung}" press="saveEntries" type="Emphasized" enabled="{= ${akti} === 'X' }" class="sapUiTinyMarginEnd"/>
+				<Button icon="sap-icon://time-account" press="toCats" type="Emphasized" enabled="{= ${akti} === 'X' }" class="sapUiTinyMarginEnd"/>
+				<Button icon="sap-icon://comment" press="onComment" class="sapUiTinyMarginEnd"/>
 				<!--<Button icon="sap-icon://notes" tooltip="Hier können Sie eine Notiz eingeben" press="changeInfoC"  />-->
-            </FlexBox>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Vorgangsnummer}" text="{vornr}"/>
-                        <HBox>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Start}" text= "{path: 'fsavd', type:'sap.ui.model.odata.type.Date'}"/>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Ende}" text= "{path: 'fsedd', type:'sap.ui.model.odata.type.Date'}"/>
-                        </HBox>
-                        <HBox>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Vorgangsdauer}" text="{dauno} {daune}"/>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Arbeit}" text="{arbei} {arbeh}"/>
-                        </HBox>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Systemstatus}" text="{sttxt_npla}"/>
-                        <ObjectAttribute class="sapUiTinyMargin" title="{i18n>Anwenderstatus}" text="{asttx_npla}"/>
-
-                       
-			<List
-				items="{path: 'to_persons'}"
-				headerText="{i18n>topersons}" >
-				<StandardListItem class="meineListe" title="{ename} ({pernr})" />
+			</FlexBox>
+			<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Vorgangsnummer}" text="{vornr}"/>
+			<HBox>
+				<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Start}" text="{path: 'fsavd', type:'sap.ui.model.odata.type.Date'}"/>
+				<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Ende}" text="{path: 'fsedd', type:'sap.ui.model.odata.type.Date'}"/>
+			</HBox>
+			<HBox>
+				<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Vorgangsdauer}" text="{dauno} {daune}"/>
+				<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Arbeit}" text="{arbei} {arbeh}"/>
+			</HBox>
+			<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Systemstatus}" text="{sttxt_npla}"/>
+			<ObjectAttribute class="sapUiTinyMargin" title="{i18n>Anwenderstatus}" text="{asttx_npla}"/>
+			<List items="{path: 'to_persons'}" headerText="{i18n>topersons}">
+				<StandardListItem class="meineListe" title="{ename} ({pernr})"/>
 			</List>
 		</semantic:headerContent>
-
 		<semantic:content>
-
-			
-	       <VBox>  
-	            <commons:Timeline
-	            	showHeaderBar="false"
-	                growingThreshold="0"
-	                sortOldestFirst="false"
-	                sort="true"
-	                enableScroll="false"
-	                width="100%"
-	                id="comments"
-	                noDataText="{i18n>nocomments}"
-	                content="{path:'confirmView>/aTimeline',
-				    sorter: [{
-				        path: 'ersda', 
-				        descending: true
-				    }, {
-				        path: 'erzet', 
-				        descending: false
-				    }]
-					}"
-	                					
-					
->
-	                <commons:content>
-	                    <commons:TimelineItem 
-	                    	icon="{confirmView>icon}"
-	                    	title="{confirmView>title}"
-        					id="timelineitemid"
-        					dateTime ="Am {path: 'confirmView>date', type:'sap.ui.model.type.Date'} um { path: 'confirmView>time', formatter: '.formatter.formatTime'} Uhr" 
-        					text="{confirmView>text}"
-							userName="{confirmView>userName}" >
-	                    </commons:TimelineItem>
-	                </commons:content>
-			    </commons:Timeline>
-
-            </VBox>
+			<VBox>
+				<commons:Timeline showHeaderBar="false" growingThreshold="0" sortOldestFirst="false" sort="true" enableScroll="false" width="100%"
+					id="comments" noDataText="{i18n>nocomments}"
+					content="{path:'confirmView>/aTimeline', sorter: [{ path: 'ersda', descending: true }, { path: 'erzet', descending: false }] }">
+					<commons:content>
+						<commons:TimelineItem icon="{confirmView>icon}" title="{confirmView>title}" id="timelineitemid"
+							dateTime="Am {path: 'confirmView>date', type:'sap.ui.model.type.Date'} um { path: 'confirmView>time', formatter: '.formatter.formatTime'} Uhr"
+							text="{confirmView>text}" userName="{confirmView>userName}"></commons:TimelineItem>
+					</commons:content>
+				</commons:Timeline>
+			</VBox>
 		</semantic:content>
-
 		<semantic:closeAction>
-			<semantic:CloseAction
-					id="closeColumn"
-					press=".onCloseConfirmPress"/>
+			<semantic:CloseAction id="closeColumn" press=".onCloseConfirmPress"/>
 		</semantic:closeAction>
-		
-		
 		<!--<semantic:titleMainAction>-->
 		<!--	<semantic:TitleMainAction id="rueckButton" text="Rückmelden" press="saveEntries"/>-->
 		<!--</semantic:titleMainAction>-->
-  <!--      <semantic:titleCustomTextActions>-->
-  <!--          <Button text="Zeiterfassung" press="toCats"/>-->
-  <!--      </semantic:titleCustomTextActions>-->
-
-     <!--<semantic:titleCustomIconActions>-->
-     <!--       <OverflowToolbarButton icon="sap-icon://comment" press="onComment"/>-->
-     <!--   </semantic:titleCustomIconActions>-->
-
-
-   
+		<!--      <semantic:titleCustomTextActions>-->
+		<!--          <Button text="Zeiterfassung" press="toCats"/>-->
+		<!--      </semantic:titleCustomTextActions>-->
+		<!--<semantic:titleCustomIconActions>-->
+		<!--       <OverflowToolbarButton icon="sap-icon://comment" press="onComment"/>-->
+		<!--   </semantic:titleCustomIconActions>-->
 	</semantic:SemanticPage>
 </mvc:View>
