@@ -115,7 +115,7 @@ sap.ui.define([
 			function withId(id, fn) {
 				var element = that.byId(id);
 				if (element) {
-					fn(element)
+					fn(element);
 				} else {
 					jQuery.sap.log.warning("No element with id " + id + " found in element tree");
 				}

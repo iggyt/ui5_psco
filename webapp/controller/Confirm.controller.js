@@ -9,7 +9,7 @@ sap.ui.define([
 	"../model/CustomDecimalFormat",
 	"sap/ui/core/Fragment",
 	"sap/m/library",
-	'sap/ui/core/library',
+	'sap/ui/core/library'
 ], function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter, CustomDecimalFormat, Fragment,
 	mobileLibrary, coreLibrary) {
 	"use strict";
@@ -313,7 +313,7 @@ sap.ui.define([
 		createTlineItemRM: function (a) {
 			var entry = {
 				icon: "sap-icon://activity-2",
-				title: "Rückmeldung",
+				title: this.getView().getModel("i18n").getResourceBundle().getText("rueck"),
 				date: a.ersda,
 				time: a.erzet,
 				userName: a.ernam,
@@ -325,7 +325,7 @@ sap.ui.define([
 		createTlineItemT: function (b) {
 			var entry = {
 				icon: "sap-icon://notes",
-				title: "Notiz",
+				title: this.getView().getModel("i18n").getResourceBundle().getText("note"),
 				date: b.tdldate,
 				time: b.tdltime,
 				userName: b.pstxthu,

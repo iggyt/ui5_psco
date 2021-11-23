@@ -3,7 +3,7 @@
 	xmlns:commons="sap.suite.ui.commons">
 	<semantic:SemanticPage>
 		<semantic:titleHeading>
-			<Title text="Vorgang"/>
+			<Title text="{i18n>Vorgang}"/>
 		</semantic:titleHeading>
 		<semantic:headerContent>
 			<FlexBox class="sapUiTinyMarginBottom">
@@ -34,7 +34,7 @@
 					content="{path:'confirmView>/aTimeline', sorter: [{ path: 'ersda', descending: true }, { path: 'erzet', descending: false }] }">
 					<commons:content>
 						<commons:TimelineItem icon="{confirmView>icon}" title="{confirmView>title}" id="timelineitemid"
-							dateTime="Am {path: 'confirmView>date', type:'sap.ui.model.type.Date'} um { path: 'confirmView>time', formatter: '.formatter.formatTime'} Uhr"
+							dateTime="{i18n>am} {path: 'confirmView>date', type:'sap.ui.model.type.Date'} {i18n>um} { path: 'confirmView>time', formatter: '.formatter.formatTime'} {i18n>uhr}"
 							text="{confirmView>text}" userName="{confirmView>userName}"></commons:TimelineItem>
 					</commons:content>
 				</commons:Timeline>

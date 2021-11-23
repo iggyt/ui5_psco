@@ -41,7 +41,7 @@
 					<OverflowToolbar>
 						<Title id="ProcessTableTitle" level="H2" text="{i18n>aktiV}"/>
                         <ToolbarSpacer/>
-                        <ToggleButton id="ToggleProcessFilter" text="{i18n>allV}" pressed="true" press="onFilterActivePressed" tooltip="Alle oder aktive Vorgänge azeigen"/>
+                        <ToggleButton id="ToggleProcessFilter" text="{i18n>allV}" pressed="true" press="onFilterActivePressed" tooltip="{i18n>tool}"/>
 
 					</OverflowToolbar>
 				</headerToolbar>

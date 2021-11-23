@@ -16,7 +16,7 @@
 				<f:formContainers>
 					<f:FormContainer>
 						<f:formElements>
-							<f:FormElement label="Nachricht" class="sapUiTinyMargin">
+							<f:FormElement label="{i18n>Nachricht}" class="sapUiTinyMargin">
 								<f:fields>
 									<TextArea 
 										id="psText"
