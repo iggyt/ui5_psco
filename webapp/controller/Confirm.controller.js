@@ -401,7 +401,7 @@ sap.ui.define([
 			var sObjectId = oEvent.getParameter("arguments").objectId;
 			var sObjectId1 = oEvent.getParameter("arguments").objectId1;
 			var sObjectId2 = oEvent.getParameter("arguments").objectId2;
-			this.getModel("appView").setProperty("/layout", "ThreeColumnsMidExpanded");
+			this.getModel("appView").setProperty("/layout", "ThreeColumnsEndExpanded");
 			this.getModel().metadataLoaded().then(function () {
 				var sObjectPath = this.getModel().createKey("ZPSUI5SRVOPS", {
 					pernr: sObjectId,

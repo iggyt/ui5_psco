@@ -237,7 +237,7 @@ sap.ui.define([
 		},
 		
 		_toConfirm: function(oItem){
-                this.getModel("appView").setProperty("/layout", "ThreeColumnsMidExpanded");
+                this.getModel("appView").setProperty("/layout", "ThreeColumnsEndExpanded");
 			   	this.getRouter().navTo("confirm", {
 				objectId : oItem.getBindingContext().getProperty("pernr"),
 				objectId1 : oItem.getBindingContext().getProperty("aplzl"),
