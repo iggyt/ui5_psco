@@ -82,11 +82,11 @@
 					text="{ismnw} {arbeh} "
 				/>
 			</HBox>
-			<chart:RadialMicroChart
+<!-- 			<chart:RadialMicroChart
 				size="S"
 				percentage="{confirmView>/percentWork}" tooltip="{i18n>Tooltip_Chart}"
 
-			/>
+			/> -->
 			<List
 				items="{
 					path: 'to_persons'

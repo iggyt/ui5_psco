@@ -364,29 +364,7 @@ sap.ui.define([
 			this.getModel().resetChanges();
 		},
 
-		// onConfirmInfoC : function (oEvent) { 
-		// 	var usr00 = oEvent.getSource().getBindingContext().getProperty("usr00");
-		// 	var aplzl = oEvent.getSource().getBindingContext().getProperty("aplzl");
-		// 	var aufpl = oEvent.getSource().getBindingContext().getProperty("aufpl");
-		// 	var oModel =  this.getView().getModel();
-		//  		oModel.callFunction("/SetUsr00", {
-		// 		method: "POST",
-		// 		urlParameters: {
-		// 			aplzl: aplzl, 
-		// 			aufpl: aufpl,
-		// 			usr00: usr00
-		// 		},
-		// 		success: function(oData, oResponse) { 
 
-		// 		}.bind(this), 
-		// 		error: function(oError){
-		// 		}
-
-		// 	} );
-
-		//   	this._oUsr00.close();
-
-		// },
 
 		_onObjectMatched: function (oEvent) {
 			var sObjectId = oEvent.getParameter("arguments").objectId;
