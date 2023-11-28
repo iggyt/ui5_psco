@@ -33,7 +33,7 @@
 					<OverflowToolbar>
 						<Title id="aktuellerTitel" level="H2" text="{i18n>akti}"/>
                         <ToolbarSpacer/>
-                        <ToggleButton id="filterButton" text="{i18n>all}" pressed="true" press="onAll" />
+                        <ToggleButton id="filterButton" text="{i18n>all}" pressed="true" press="onAll" type="Emphasized" />
 					</OverflowToolbar>
 				</headerToolbar>
 				<items>

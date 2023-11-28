@@ -124,7 +124,7 @@ sap.ui.define([
                 this.byId("aktuellerTitel").setText(akti);
                 _this._loadMasterList();
             } else {
-                this.getModel("masterView").setProperty("/acti", "");
+                this.getModel("masterView").setProperty("/acti", "X");
                 this.byId("filterButton").setText(akti);
                 this.byId("aktuellerTitel").setText(all);
                 _this._loadMasterList2();
