@@ -19,7 +19,7 @@
 				id="list"
 				width="auto"
 				class="sapFDynamicPageAlignContent"
-				items="{
+				items="{ 
 					path: 'masterView>/projekte'
 				}"
 				busyIndicatorDelay="{masterView>/delay}"
