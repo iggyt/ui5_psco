@@ -2,9 +2,9 @@
 sap.ui.define([
 	"./BaseController",
 	"sap/ui/model/json/JSONModel",
-    "sap/ui/model/Filter", 
-    "sap/ui/model/FilterOperator",
-    "sap/m/MessageToast",
+	"sap/ui/model/Filter",
+	"sap/ui/model/FilterOperator",
+	"sap/m/MessageToast",
 	"../model/formatter",
 	"sap/m/library"
 ], function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, formatter, mobileLibrary) {
@@ -18,84 +18,81 @@ sap.ui.define([
 		/* lifecycle methods                                           */
 		/* =========================================================== */
 
-		onInit : function () {
+		onInit: function () {
 			var oViewModel = new JSONModel({
-				busy : false,
-				delay : 0,
-				highlight : "Information",
-				aktiv : false
+				busy: false,
+				delay: 0,
+				highlight: "Information",
+				aktiv: false
 			});
-			
 
-			
 			this.getRouter().getRoute("object").attachPatternMatched(this._onObjectMatched, this);
 			this.getRouter().getRoute("noData").attachPatternMatched(this._onNoData, this);
 			this.setModel(oViewModel, "detailView");
 			this.getOwnerComponent().getModel().metadataLoaded().then(this._onMetadataLoaded.bind(this));
 		},
 
-		changeInfo : function (){
+		changeInfo: function () {
 			if (!this._oUsr00) {
-				var fragment = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.InfoOP",this);
+				var fragment = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.InfoOP", this);
 				this._oUsr00 = fragment;
 				this.getView().addDependent(this._oUsr00);
 			}
 			this._oUsr00.open();
 		},
-		
-		onClose : function () {
+
+		onClose: function () {
 			this._oUsr00.close();
 		},
-		
-		onConfirmInfo : function (oEvent) { 
+
+		onConfirmInfo: function (oEvent) {
 			var usr00 = oEvent.getSource().getBindingContext().getProperty("usr00");
 			var aplzl = oEvent.getSource().getBindingContext().getProperty("aplzl");
 			var aufpl = oEvent.getSource().getBindingContext().getProperty("aufpl");
-			var oModel =  this.getView().getModel();
-    		oModel.callFunction("/SetUsr00", {
+			var oModel = this.getView().getModel();
+			oModel.callFunction("/SetUsr00", {
 				method: "POST",
 				urlParameters: {
-					aplzl: aplzl, 
+					aplzl: aplzl,
 					aufpl: aufpl,
 					usr00: usr00
 				},
-				success: function(oData, oResponse) { 
-					// this.getView().getModel().refresh(true);
-				}.bind(this), 
-				error: function(oError){
+				success: function (oData, oResponse) {
+				}.bind(this),
+				error: function (oError) {
 				}
-				
-			} );
-	    	this._oUsr00.close();
+
+			});
+			this._oUsr00.close();
 		},
 
-		_onNoData : function () {
+		_onNoData: function () {
 			this.getModel("detailView").setProperty("/busy", false);
 		},
 
-		_onObjectMatched : function (oEvent) {
-			var sObjectId =  oEvent.getParameter("arguments").objectId;
-			var sObjectId1 =  oEvent.getParameter("arguments").objectId1;
-			var sObjectId2 =  oEvent.getParameter("arguments").objectId2;
+		_onObjectMatched: function (oEvent) {
+			var sObjectId = oEvent.getParameter("arguments").objectId;
+			var sObjectId1 = oEvent.getParameter("arguments").objectId1;
+			var sObjectId2 = oEvent.getParameter("arguments").objectId2;
 			this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
-			this.getModel().metadataLoaded().then( function() {
+			this.getModel().metadataLoaded().then(function () {
 				var sObjectPath = this.getModel().createKey("ZPSUI5SRVOPS", {
-					pernr :  sObjectId,
-					aplzl :  sObjectId1,
-					aufpl :  sObjectId2
+					pernr: sObjectId,
+					aplzl: sObjectId1,
+					aufpl: sObjectId2
 				});
 				this._bindView("/" + sObjectPath);
 			}.bind(this));
 		},
-		
-		_bindView : function (sObjectPath) {
+
+		_bindView: function (sObjectPath) {
 			var oViewModel = this.getModel("detailView");
 			oViewModel.setProperty("/busy", false);
 			this.getView().bindElement({
-				path : sObjectPath,
+				path: sObjectPath,
 				events: {
-					change : this._onBindingChange.bind(this),
-					dataRequested : function () {
+					change: this._onBindingChange.bind(this),
+					dataRequested: function () {
 						oViewModel.setProperty("/busy", true);
 					},
 					dataReceived: function () {
@@ -103,12 +100,13 @@ sap.ui.define([
 					}
 				}
 			});
-			
-			var oFilters = new Filter({filters: [
-                new Filter("akti", sap.ui.model.FilterOperator.EQ, "X")], and:true
-	            });
-        	var allV = this.getView().getModel("i18n").getResourceBundle().getText("allV");
-        	var aktiV = this.getView().getModel("i18n").getResourceBundle().getText("aktiV");
+
+			var oFilters = new Filter({
+				filters: [
+					new Filter("akti", sap.ui.model.FilterOperator.EQ, "X")], and: true
+			});
+			var allV = this.getView().getModel("i18n").getResourceBundle().getText("allV");
+			var aktiV = this.getView().getModel("i18n").getResourceBundle().getText("aktiV");
 
 			var that = this;
 
@@ -121,31 +119,32 @@ sap.ui.define([
 				}
 			}
 
-			withId("detailList", function(list) {
+			withId("detailList", function (list) {
 				list.getBinding("items").filter(oFilters);
 			});
-            withId("ToggleProcessFilter", function(toggle) {
+			withId("ToggleProcessFilter", function (toggle) {
 				toggle.setText(allV);
 			});
-            withId("ProcessTableTitle", function(title) {
+			withId("ProcessTableTitle", function (title) {
 				title.setText(aktiV);
 			});
-        	this.getView().getElementBinding().refresh(true);
-        	
+			this.getView().getElementBinding().refresh(true);
+
 		},
 
-		_onBindingChange : function () {
+		_onBindingChange: function () {
 			var oView = this.getView(),
 				oElementBinding = oView.getElementBinding();
-	
-			var oList = this.byId("detailList");	
-            var pspid = this.getView().getBindingContext().getProperty("pspid");
-            var pernr = this.getView().getBindingContext().getProperty("pernr");
-			var aFilters = new Filter({filters: [
-				new Filter("akti", sap.ui.model.FilterOperator.EQ, "X"),
-                new Filter("pspid", sap.ui.model.FilterOperator.EQ, pspid),
-                new Filter("pernr", sap.ui.model.FilterOperator.EQ, pernr)], and:true
-	            });
+
+			var oList = this.byId("detailList");
+			var pspid = this.getView().getBindingContext().getProperty("pspid");
+			var pernr = this.getView().getBindingContext().getProperty("pernr");
+			var aFilters = new Filter({
+				filters: [
+					new Filter("akti", sap.ui.model.FilterOperator.EQ, "X"),
+					new Filter("pspid", sap.ui.model.FilterOperator.EQ, pspid),
+					new Filter("pernr", sap.ui.model.FilterOperator.EQ, pernr)], and: true
+			});
 			if (oList) {
 				var binding = oList.getBinding("items");
 				if (binding) {
@@ -162,47 +161,45 @@ sap.ui.define([
 			}
 		},
 
-		_onMetadataLoaded : function () {
+		_onMetadataLoaded: function () {
 			var iOriginalViewBusyDelay = this.getView().getBusyIndicatorDelay(),
 				oViewModel = this.getModel("detailView");
 			oViewModel.setProperty("/delay", 0);
 			oViewModel.setProperty("/busy", true);
 			oViewModel.setProperty("/delay", iOriginalViewBusyDelay);
 		},
-		
-        onFilterActivePressed: function (oEvent) {
-            var oList = this.byId("detailList");
-            var oBinding = oList.getBinding("items");
-            var pspid = oEvent.getSource().getBindingContext().getProperty("pspid");
-            // var prpspost1 = oEvent.getSource().getBindingContext().getProperty("prpspost1");
-            var pernr = oEvent.getSource().getBindingContext().getProperty("pernr");
-            var allV = this.getView().getModel("i18n").getResourceBundle().getText("allV");
-        	var aktiV = this.getView().getModel("i18n").getResourceBundle().getText("aktiV");
-            if (oEvent.getSource().getPressed()) {
-                var aFilter = [];
-                aFilter.push(new Filter("akti", FilterOperator.EQ, "X"),
-                    new Filter("pspid", FilterOperator.EQ, pspid),
-                    new Filter("pernr", FilterOperator.EQ, pernr)
-                   // ,
-                    //new Filter("prpspost1", FilterOperator.EQ, prpspost1) 
-                            );
-                oBinding.filter(aFilter);
-                this.byId("ToggleProcessFilter").setText(allV);
-                this.byId("ProcessTableTitle").setText(aktiV);
-            } else {
-                var aFilter2 = [];
-                    aFilter2.push(new Filter("pspid", FilterOperator.EQ, pspid),
-                        new Filter("pernr", FilterOperator.EQ, pernr)
-                        //,
-                    	//new Filter("prpspost1", FilterOperator.EQ, prpspost1) 
-                    	);
-                oBinding.filter(aFilter2);
-                // oBinding.filter();
-                this.byId("ToggleProcessFilter").setText(aktiV);
-                this.byId("ProcessTableTitle").setText(allV);
-            }
-        },
-		
+
+		onFilterActivePressed: function (oEvent) {
+			var oList = this.byId("detailList");
+			var oBinding = oList.getBinding("items");
+			var pspid = oEvent.getSource().getBindingContext().getProperty("pspid");
+			// var prpspost1 = oEvent.getSource().getBindingContext().getProperty("prpspost1");
+			var pernr = oEvent.getSource().getBindingContext().getProperty("pernr");
+			var allV = this.getView().getModel("i18n").getResourceBundle().getText("allV");
+			var aktiV = this.getView().getModel("i18n").getResourceBundle().getText("aktiV");
+			if (oEvent.getSource().getPressed()) {
+				var aFilter = [];
+				aFilter.push(new Filter("akti", FilterOperator.EQ, "X"),
+					new Filter("pspid", FilterOperator.EQ, pspid),
+					new Filter("pernr", FilterOperator.EQ, pernr)
+					// ,
+					//new Filter("prpspost1", FilterOperator.EQ, prpspost1) 
+				);
+				oBinding.filter(aFilter);
+				this.byId("ToggleProcessFilter").setText(allV);
+				this.byId("ProcessTableTitle").setText(aktiV);
+			} else {
+				var aFilter2 = [];
+				aFilter2.push(new Filter("pspid", FilterOperator.EQ, pspid),
+					new Filter("pernr", FilterOperator.EQ, pernr)
+				);
+				oBinding.filter(aFilter2);
+				// oBinding.filter();
+				this.byId("ToggleProcessFilter").setText(aktiV);
+				this.byId("ProcessTableTitle").setText(allV);
+			}
+		},
+
 		/**
 		 * Set the full screen mode to false and navigate to master page
 		 */
@@ -212,38 +209,38 @@ sap.ui.define([
 			this.getOwnerComponent().oListSelector.clearMasterListSelection();
 			this.getRouter().navTo("master");
 		},
-		
-		onRefresh : function () {
+
+		onRefresh: function () {
 			var oList = this.byId("detailList");
 			oList.getBinding("items").refresh();
 
 		},
-		
-		onDetailsInfo : function(){
+
+		onDetailsInfo: function () {
 			if (!this._oInfo) {
-				var fragment = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.InfoProject",this);
+				var fragment = sap.ui.xmlfragment("com.ixlog.ui5pscdsconfirmation.view.fragments.InfoProject", this);
 				this._oInfo = fragment;
 				this.getView().addDependent(this._oInfo);
 			}
 			this._oInfo.open();
 		},
-		
-        onDetailsOkPressed: function () {
-                this._oInfo.close();
-            },
 
-		onSelectionChange : function (oEvent) {
-				this._toConfirm(oEvent.getParameter("listItem") || oEvent.getSource());	
+		onDetailsOkPressed: function () {
+			this._oInfo.close();
 		},
-		
-		_toConfirm: function(oItem){
-                this.getModel("appView").setProperty("/layout", "ThreeColumnsEndExpanded");
-			   	this.getRouter().navTo("confirm", {
-				objectId : oItem.getBindingContext().getProperty("pernr"),
-				objectId1 : oItem.getBindingContext().getProperty("aplzl"),
-				objectId2 : oItem.getBindingContext().getProperty("aufpl")	
+
+		onSelectionChange: function (oEvent) {
+			this._toConfirm(oEvent.getParameter("listItem") || oEvent.getSource());
+		},
+
+		_toConfirm: function (oItem) {
+			this.getModel("appView").setProperty("/layout", "ThreeColumnsEndExpanded");
+			this.getRouter().navTo("confirm", {
+				objectId: oItem.getBindingContext().getProperty("pernr"),
+				objectId1: oItem.getBindingContext().getProperty("aplzl"),
+				objectId2: oItem.getBindingContext().getProperty("aufpl")
 			});
-        },
+		},
 
 		toggleFullScreen: function () {
 			var bFullScreen = this.getModel("appView").getProperty("/actionButtonsInfo/midColumn/fullScreen");
@@ -254,7 +251,7 @@ sap.ui.define([
 				this.getModel("appView").setProperty("/layout", "MidColumnFullScreen");
 			} else {
 				// reset to previous layout
-				this.getModel("appView").setProperty("/layout",  this.getModel("appView").getProperty("/previousLayout"));
+				this.getModel("appView").setProperty("/layout", this.getModel("appView").getProperty("/previousLayout"));
 			}
 		}
 	});

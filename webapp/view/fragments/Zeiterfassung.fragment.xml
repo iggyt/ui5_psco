@@ -1,32 +1,100 @@
-<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" id="fragment1">
-	<Dialog title="{i18n>Zeiterfassung}" validationError="handleValidationError" validationSuccess="handleValidationSuccess">
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	id="fragment1"
+>
+	<Dialog
+		title="{i18n>Zeiterfassung}"
+		validationError="handleValidationError"
+		validationSuccess="handleValidationSuccess"
+	>
 		<content>
 			<f:Form editable="true">
 				<f:layout>
-					<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4"
-						emptySpanM="1" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+					<f:ResponsiveGridLayout
+						labelSpanXL="3"
+						labelSpanL="3"
+						labelSpanM="4"
+						labelSpanS="12"
+						adjustLabelSpan="false"
+						emptySpanXL="4"
+						emptySpanL="4"
+						emptySpanM="1"
+						emptySpanS="0"
+						columnsXL="1"
+						columnsL="1"
+						columnsM="1"
+						singleContainerFullSize="false"
+					/>
 				</f:layout>
 				<f:formContainers>
 					<f:FormContainer>
 						<f:formElements>
-							<f:FormElement label="{i18n>time}" class="sapUiTinyMargin">
+							<f:FormElement
+								label="{i18n>time}"
+								class="sapUiTinyMargin"
+							>
 								<f:fields>
-									<Input class="sapUiTinyMargin" width="10rem" value="{ path: 'confirmView>/catshours', type: '.types.catsh'}" required="true"/>
+									<Input
+										class="sapUiTinyMargin"
+										width="10rem"
+										value="{
+											path: 'confirmView>/catshours',
+											type: '.types.catsh'
+										}"
+										required="true"
+										change="onChange"
+									/>
 								</f:fields>
 							</f:FormElement>
-							<f:FormElement label="{i18n>Leistungsart}" class="sapUiTinyMargin">
+							<f:FormElement
+								label="{i18n>Leistungsart}"
+								class="sapUiTinyMargin"
+							>
 								<f:fields>
-									<ComboBox id="combobox" class="sapUiTinyMargin" width="20rem" items="{ path: '/ZPSUI5SRVActtypeSet', sorter: { path: 'lstar' } }"
-										selectionChange="handleConfirm" selectedKey="{path: 'confirmView>/Lstar'}">
-										<core:Item key="{lstar}" text="{lstar} - {lstar_description}"/>
+									<ComboBox
+										id="combobox"
+										class="sapUiTinyMargin"
+										width="20rem"
+										items="{
+											path: '/ZPSUI5SRVActtypeSet',
+											sorter: {
+												path: 'lstar'
+											}
+										}"
+										selectionChange="handleConfirm"
+										selectedKey="{
+											path: 'confirmView>/Lstar'
+										}"
+									>
+										<core:Item
+											key="{lstar}"
+											text="{lstar} - {lstar_description}"
+										/>
 									</ComboBox>
 								</f:fields>
 							</f:FormElement>
-							<f:FormElement label="{i18n>note}" class="sapUiTinyMargin">
+							<f:FormElement
+								label="{i18n>note}"
+								class="sapUiTinyMargin"
+							>
 								<f:fields>
-									<Input class="sapUiTinyMargin" width="25rem"
-										value="{ path: 'confirmView>/ltxa1', type:'sap.ui.model.odata.type.String', constraints: { maxLength:40, nullable : false } }"
-										required="true" change="onChange"/>
+									<Input
+										class="sapUiTinyMargin"
+										width="25rem"
+										value="{
+											path: 'confirmView>/ltxa1',
+											type: 'sap.ui.model.odata.type.String',
+											constraints: {
+												maxLength: 40,
+												nullable: false
+											}
+										}"
+										required="true"
+										change="onChange"
+									/>
 								</f:fields>
 							</f:FormElement>
 						</f:formElements>
@@ -34,48 +102,91 @@
 				</f:formContainers>
 			</f:Form>
 		</content>
-		<Table id="cats" items="{ path: 'to_catstimes' }" updateFinished=".onUpdateFinished">
+		<Table
+			id="cats"
+			items="{
+				path: 'to_catstimes'
+			}"
+			updateFinished=".onUpdateFinished"
+		>
 			<headerToolbar>
 				<OverflowToolbar>
 					<content>
-						<Title text="{i18n>catstoday}" level="H2"/>
+						<Title
+							text="{i18n>catstoday}"
+							level="H2"
+						/>
 					</content>
 				</OverflowToolbar>
 			</headerToolbar>
 			<columns>
 				<Column width="15rem">
 					<VBox>
-						<Text text="{i18n>NVV}" class="sapUiTinyMargin"/>
-						<Text text="{i18n>Projekt}" class="sapUiTinyMargin"/>
-						<Text text="{i18n>PSP}" class="sapUiTinyMargin"/>
+						<Text
+							text="{i18n>NVV}"
+							class="sapUiTinyMargin"
+						/>
+						<Text
+							text="{i18n>Projekt}"
+							class="sapUiTinyMargin"
+						/>
+						<Text
+							text="{i18n>PSP}"
+							class="sapUiTinyMargin"
+						/>
 					</VBox>
 				</Column>
 				<Column width="15rem">
-					<Text text="{i18n>time}"/>
+					<Text text="{i18n>time}" />
 				</Column>
 				<Column width="15rem">
-					<Text text="{i18n>note}"/>
+					<Text text="{i18n>note}" />
 				</Column>
 			</columns>
 			<items>
 				<ColumnListItem>
 					<cells>
 						<VBox>
-							<Text text="{rnplnr}/{avfcltxa1} /{vornr}" class="sapUiTinyMargin"></Text>
-							<Text text="{posid} {pspprst1}" class="sapUiTinyMargin"/>
-							<Text text="{pspid} {projpost1}" class="sapUiTinyMargin"/>
+							<Text
+								text="{rnplnr}/{avfcltxa1} /{vornr}"
+								class="sapUiTinyMargin"
+							/>
+							<Text
+								text="{posid} {pspprst1}"
+								class="sapUiTinyMargin"
+							/>
+							<Text
+								text="{pspid} {projpost1}"
+								class="sapUiTinyMargin"
+							/>
 						</VBox>
-						<Text text="{path: 'catshours', type: 'sap.ui.model.odata.type.Decimal', formatOptions: {decimalSeparator:',', decimals: 2} }"/>
-						<Text text="{ltxa1}"/>
+						<Text text="{
+							path: 'catshours',
+							type: 'sap.ui.model.odata.type.Decimal',
+							formatOptions: {
+								decimalSeparator: ',',
+								decimals: 2
+							}
+						}" />
+						<Text text="{ltxa1}" />
 					</cells>
 				</ColumnListItem>
 			</items>
 		</Table>
 		<beginButton>
-			<Button text="{i18n>timeok}" press="saveCats" type="Emphasized" enabled="{confirmView>/saveEnabled}"/>
+			<Button
+				text="{i18n>timeok}"
+				press="saveCats"
+				type="Emphasized"
+				enabled="{confirmView>/saveEnabled}"
+			/>
 		</beginButton>
 		<endButton>
-			<Button text="{i18n>cancel}" press="cancelDialog" type="Emphasized"/>
+			<Button
+				text="{i18n>cancel}"
+				press="cancelDialog"
+				type="Emphasized"
+			/>
 		</endButton>
 	</Dialog>
 </core:FragmentDefinition>

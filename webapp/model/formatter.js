@@ -41,7 +41,8 @@ sap.ui.define([
 		formatTime: function (date) {
 			if (date && date.ms) {
 				return DateFormat.getTimeInstance({
-					pattern: "HH:mm"
+					pattern: "HH:mm",
+					UTC: "false"
 				}).format(new Date(date.ms));
 			}
 		}

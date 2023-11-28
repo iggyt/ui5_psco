@@ -2,16 +2,18 @@
 	controllerName="com.ixlog.ui5pscdsconfirmation.controller.Master"
 	xmlns="sap.m"
 	xmlns:semantic="sap.f.semantic"
-	xmlns:mvc="sap.ui.core.mvc">
-
+	xmlns:mvc="sap.ui.core.mvc"
+>
 	<semantic:SemanticPage
 		id="masterPage"
 		preserveHeaderStateOnScroll="true"
-		toggleHeaderOnTitleClick="false">
+		toggleHeaderOnTitleClick="false"
+	>
 		<semantic:titleHeading>
 			<Title
 				id="masterPageTitle"
-				text="{masterView>/title}"/>
+				text="{masterView>/title}"
+			/>
 		</semantic:titleHeading>
 		<semantic:content>
 			<!-- For client side filtering add this to the items attribute: parameters: {operationMode: 'Client'}}" -->
@@ -19,7 +21,7 @@
 				id="list"
 				width="auto"
 				class="sapFDynamicPageAlignContent"
-				items="{ 
+				items="{
 					path: 'masterView>/projekte'
 				}"
 				busyIndicatorDelay="{masterView>/delay}"
@@ -28,34 +30,53 @@
 				growing="true"
 				growingScrollToLoad="true"
 				updateFinished=".onUpdateFinished"
-				selectionChange=".onSelectionChange">
+				selectionChange=".onSelectionChange"
+			>
 				<headerToolbar>
 					<OverflowToolbar>
-						<Title id="aktuellerTitel" level="H2" text="{i18n>akti}"/>
-                        <ToolbarSpacer/>
-                        <ToggleButton id="filterButton" text="{i18n>all}" pressed="true" press="onAll" type="Emphasized" />
+						<Title
+							id="aktuellerTitel"
+							level="H2"
+							text="{i18n>akti}"
+						/>
+						<ToolbarSpacer />
+						<ToggleButton
+							id="filterButton"
+							text="{i18n>all}"
+							pressed="true"
+							press="onAll"
+							type="Emphasized"
+						/>
 					</OverflowToolbar>
 				</headerToolbar>
 				<items>
 					<ObjectListItem
 						type="Navigation"
 						title="{masterView>projpost1}"
->
+					>
 						<attributes>
 							<!--<ObjectAttribute-->
 							<!--	text="{masterView>prpspost1}" />-->
 							<ObjectAttribute
-								title = "{i18n>Projektdefinition}"
-                                text="{masterView>pspid}" />
+								title="{i18n>Projektdefinition}"
+								text="{masterView>pspid}"
+							/>
 							<ObjectAttribute
-								title = "{i18n>Projektstart}"
-                                text= "{path: 'masterView>pstrt', type:'sap.ui.model.odata.type.Date'}" />
+								title="{i18n>Projektstart}"
+								text="{
+									path: 'masterView>pstrt',
+									type: 'sap.ui.model.odata.type.Date'
+								}"
+							/>
 							<ObjectAttribute
-							title = "{i18n>Projektende}"
-                                text= "{path: 'masterView>pende', type:'sap.ui.model.odata.type.Date'}"/>
-						</attributes>	
+								title="{i18n>Projektende}"
+								text="{
+									path: 'masterView>pende',
+									type: 'sap.ui.model.odata.type.Date'
+								}"
+							/>
+						</attributes>
 					</ObjectListItem>
-
 				</items>
 			</List>
 		</semantic:content>

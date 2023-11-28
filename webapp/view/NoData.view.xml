@@ -3,71 +3,56 @@
 	xmlns="sap.m"
 	xmlns:semantic="sap.f.semantic"
 	xmlns:footerbar="sap.ushell.ui.footerbar"
-	xmlns:mvc="sap.ui.core.mvc">
-
+	xmlns:mvc="sap.ui.core.mvc"
+>
 	<semantic:SemanticPage
 		id=""
 		busy="{detailView>/busy}"
-		busyIndicatorDelay="{detailView>/delay}">
+		busyIndicatorDelay="{detailView>/delay}"
+	>
 		<semantic:titleHeading>
-			<Title text=""/>
+			<Title text="" />
 		</semantic:titleHeading>
 		<semantic:headerContent>
-			
-			<ObjectAttribute  title="{i18n>Teilprojekt}" text=""/>
-			<ObjectAttribute  title= "{i18n>Projektdefinition}" text=""/>
-			<ObjectAttribute  title= "{i18n>Systemstatus}" text=""/>
-			<ObjectAttribute  title= "{i18n>Anwenderstatus}" text=""/>
+			<ObjectAttribute
+				title="{i18n>Teilprojekt}"
+				text=""
+			/>
+			<ObjectAttribute
+				title="{i18n>Projektdefinition}"
+				text=""
+			/>
+			<ObjectAttribute
+				title="{i18n>Systemstatus}"
+				text=""
+			/>
+			<ObjectAttribute
+				title="{i18n>Anwenderstatus}"
+				text=""
+			/>
 			<FlexBox
 				alignItems="Start"
-				justifyContent="Start">
-                <Button text="{i18n>Details}" press="onDetailsInfo" type="Emphasized" enabled="false"/>
-            </FlexBox>
+				justifyContent="Start"
+			>
+				<Button
+					text="{i18n>Details}"
+					press="onDetailsInfo"
+					type="Emphasized"
+					enabled="false"
+				/>
+			</FlexBox>
 			<FlexBox
 				alignItems="Start"
-				justifyContent="End">
-				<Button press="onRefresh" icon="sap-icon://refresh" type="Emphasized" class="sapUiSmallMarginEnd" enabled="false"/>
+				justifyContent="End"
+			>
+				<Button
+					press="onRefresh"
+					icon="sap-icon://refresh"
+					type="Emphasized"
+					class="sapUiSmallMarginEnd"
+					enabled="false"
+				/>
 			</FlexBox>
 		</semantic:headerContent>
-		<semantic:content>
-
-			<!--<List-->
-			<!--	id = "detailList"-->
-			<!--	items="{-->
-			<!--		path: '/ZPSUI5SRVOPS'-->
-			<!--	}"-->
-			<!-->-->
-			<!--	<items>-->
-			<!--		<ObjectListItem-->
-			<!--		>-->
-			<!--		</ObjectListItem>-->
-
-			<!--	</items>-->
-			<!--</List>-->
-
-
-
-
-		</semantic:content>
-
-		<!--<semantic:closeAction>-->
-		<!--	<semantic:CloseAction-->
-		<!--		id="closeColumn"-->
-		<!--		press=".onCloseDetailPress"/>-->
-		<!--</semantic:closeAction>-->
-		<!--<semantic:fullScreenAction>-->
-		<!--	<semantic:FullScreenAction-->
-		<!--		id="enterFullScreen"-->
-		<!--		visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}"-->
-		<!--		press=".toggleFullScreen"/>-->
-		<!--    </semantic:fullScreenAction>-->
-		<!--<semantic:exitFullScreenAction>-->
-		<!--<semantic:ExitFullScreenAction-->
-		<!--		id="exitFullScreen"-->
-		<!--		visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}"-->
-		<!--		press=".toggleFullScreen"/>-->
-		<!--</semantic:exitFullScreenAction>-->
-
 	</semantic:SemanticPage>
-
 </mvc:View>

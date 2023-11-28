@@ -12,7 +12,7 @@ sap.ui.define([
 	'sap/ui/core/library'
 ], function (BaseController, JSONModel, Filter, FilterOperator, MessageToast, MessageBox, formatter, CustomDecimalFormat, Fragment,
 	mobileLibrary, coreLibrary) {
-	"use strict";  
+	"use strict";
 
 	return BaseController.extend("com.ixlog.ui5pscdsconfirmation.controller.Confirm", {
 
@@ -222,15 +222,6 @@ sap.ui.define([
 								}
 							}.bind(this)
 						});
-
-						// oModel.submitChanges({
-						//     success: function (result) {
-						//         _this._getEntries(result);
-						//         MessageToast.show("Der Vorgang wurde endrückgemeldet");
-						//         oModel.updateBindings(true);
-						//         oModel.refresh(true);
-						//     }
-						// });
 					}
 				}
 			});

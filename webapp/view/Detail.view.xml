@@ -3,46 +3,74 @@
 	xmlns="sap.m"
 	xmlns:semantic="sap.f.semantic"
 	xmlns:footerbar="sap.ushell.ui.footerbar"
-	xmlns:mvc="sap.ui.core.mvc">
-
+	xmlns:mvc="sap.ui.core.mvc"
+>
 	<semantic:SemanticPage
 		id="detailPage"
 		busy="{detailView>/busy}"
-		busyIndicatorDelay="{detailView>/delay}">
+		busyIndicatorDelay="{detailView>/delay}"
+	>
 		<semantic:titleHeading>
-			<Title text="{projpost1}"/>
+			<Title text="{projpost1}" />
 		</semantic:titleHeading>
 		<semantic:headerContent>
-			
 			<!--<ObjectAttribute  title="Teilprojekt" text="{prpspost1}"/>-->
-			<ObjectAttribute  title= "{i18n>Projektdefinition}" text="{pspid}"/>
-			<ObjectAttribute  title= "{i18n>Systemstatus}" text="{sttxt_proj}"/>
-			<ObjectAttribute  title= "{i18n>Anwenderstatus}" text="{asttx_proj}"/>
+			<ObjectAttribute
+				title="{i18n>Projektdefinition}"
+				text="{pspid}"
+			/>
+			<ObjectAttribute
+				title="{i18n>Systemstatus}"
+				text="{sttxt_proj}"
+			/>
+			<ObjectAttribute
+				title="{i18n>Anwenderstatus}"
+				text="{asttx_proj}"
+			/>
 			<FlexBox
 				alignItems="Start"
-				justifyContent="Start">
-                <Button text="Details" press="onDetailsInfo" type="Emphasized"/>
-            </FlexBox>
+				justifyContent="Start"
+			>
+				<Button
+					text="Details"
+					press="onDetailsInfo"
+					type="Emphasized"
+				/>
+			</FlexBox>
 			<FlexBox
 				alignItems="Start"
-				justifyContent="End">
-				<Button press="onRefresh" icon="sap-icon://refresh" type="Emphasized" class="sapUiSmallMarginEnd" />
+				justifyContent="End"
+			>
+				<Button
+					press="onRefresh"
+					icon="sap-icon://refresh"
+					type="Emphasized"
+					class="sapUiSmallMarginEnd"
+				/>
 			</FlexBox>
 		</semantic:headerContent>
 		<semantic:content>
-
 			<List
-				id = "detailList"
+				id="detailList"
 				items="{
 					path: '/ZPSUI5SRVOPS'
 				}"
 			>
 				<headerToolbar>
 					<OverflowToolbar>
-						<Title id="ProcessTableTitle" level="H2" text="{i18n>aktiV}"/>
-                        <ToolbarSpacer/>
-                        <ToggleButton id="ToggleProcessFilter" text="{i18n>allV}" pressed="true" press="onFilterActivePressed" tooltip="{i18n>tool}"/>
-
+						<Title
+							id="ProcessTableTitle"
+							level="H2"
+							text="{i18n>aktiV}"
+						/>
+						<ToolbarSpacer />
+						<ToggleButton
+							id="ToggleProcessFilter"
+							text="{i18n>allV}"
+							pressed="true"
+							press="onFilterActivePressed"
+							tooltip="{i18n>tool}"
+						/>
 					</OverflowToolbar>
 				</headerToolbar>
 				<items>
@@ -53,67 +81,44 @@
 						highlight="{highlight}"
 					>
 						<attributes>
-
 							<ObjectAttribute
-								title = "{i18n>AV}"
-								text="{aufnr}/{vornr}" />
+								title="{i18n>AV}"
+								text="{aufnr}/{vornr}"
+							/>
+							<ObjectAttribute text="{posid} {prpspost1}" />
+							<ObjectAttribute text="{arbpl} {ktext}" />
 							<ObjectAttribute
-								text="{posid} {prpspost1}" />
+								title="{i18n>FS}"
+								text="{
+									path: 'fsavd',
+									type: 'sap.ui.model.odata.type.Date'
+								}"
+							/>
 							<ObjectAttribute
-                                text= "{arbpl} {ktext}" />
-							<ObjectAttribute
-								title = "{i18n>FS}"
-                                text= "{path: 'fsavd', type:'sap.ui.model.odata.type.Date'}"/>
-							<ObjectAttribute
-								title = "{i18n>FE}"
-                                text= "{path: 'fsedd', type:'sap.ui.model.odata.type.Date'}"/>
-							<!--<ObjectAttribute-->
-							<!--    active="true"-->
-							<!--	press="changeInfo"-->
-							<!--	title = "Info"-->
-       <!--                         text= "{usr00}"/>-->
+								title="{i18n>FE}"
+								text="{
+									path: 'fsedd',
+									type: 'sap.ui.model.odata.type.Date'
+								}"
+							/>
 						</attributes>
 					</ObjectListItem>
 				</items>
-				
 			</List>
-			<!--<List-->
-			<!--	items="{-->
-			<!--		path: '/ZPSUI5SRVUSR00'-->
-			<!--	}"-->
-			<!-->-->
-			<!--	<items>-->
-			<!--		<ObjectListItem>-->
-			<!--			<attributes>-->
-			<!--				<ObjectAttribute-->
-			<!--					press="changeInfo"-->
-			<!--					title = "Info"-->
-   <!--                             text= "{Usr00}"/>-->
-			<!--			</attributes>-->
-			<!--		</ObjectListItem>-->
-			<!--	</items>-->
-				
-			<!--</List>-->
 		</semantic:content>
-
-		<!--<semantic:closeAction>-->
-		<!--	<semantic:CloseAction-->
-		<!--		id="closeColumn"-->
-		<!--		press=".onCloseDetailPress"/>-->
-		<!--</semantic:closeAction>-->
 		<semantic:fullScreenAction>
 			<semantic:FullScreenAction
 				id="enterFullScreen"
 				visible="{= !${device>/system/phone} &amp;&amp; !${appView>/actionButtonsInfo/midColumn/fullScreen}}"
-				press=".toggleFullScreen"/>
-		    </semantic:fullScreenAction>
+				press=".toggleFullScreen"
+			/>
+		</semantic:fullScreenAction>
 		<semantic:exitFullScreenAction>
-		<semantic:ExitFullScreenAction
+			<semantic:ExitFullScreenAction
 				id="exitFullScreen"
 				visible="{= !${device>/system/phone} &amp;&amp; ${appView>/actionButtonsInfo/midColumn/fullScreen}}"
-				press=".toggleFullScreen"/>
+				press=".toggleFullScreen"
+			/>
 		</semantic:exitFullScreenAction>
-
 	</semantic:SemanticPage>
-
 </mvc:View>

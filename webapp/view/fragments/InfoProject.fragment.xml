@@ -20,15 +20,8 @@ xmlns:core="sap.ui.core">
 			<List
 				items="{path: 'to_partners'}"
 				headerText="Partner" >
-				<StandardListItem title="{vtext} {parname}" />
+				<StandardListItem title="{vtext}: {parname}" />
 			</List>
-
-    <!--       <ObjectHeader title="Projektakte" />-->
-    <!--       <Link-->
-				<!--text="Zur Projektakte"-->
-				<!--target="_blank"-->
-				<!--href="https://s4t.desma.biz/sap/bc/ui5_ui5/tfrmux/records/index.html"/>-->
-
        </content>
       <beginButton>
          <Button text="Ok" press=".onDetailsOkPressed" type= "Emphasized" />

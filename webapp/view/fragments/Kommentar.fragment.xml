@@ -35,16 +35,6 @@
 					</f:FormContainer>
 				</f:formContainers>
 			</f:Form>
-			<!--<VBox class="sapUiResponsiveMargin">-->
-			<!--	<Text text="Nachricht" wrapping="true" class="sapUiTinyMargin" />-->
-			<!--	<TextArea -->
-			<!--	    id="psText"-->
-			<!--		required="true"-->
-			<!--		valueLiveUpdate="true"-->
-			<!--		width="25rem"-->
-			<!--		value="{confirmView>/pstext}"-->
-			<!--		rows="4"/>-->
-			<!--</VBox>-->
 		</content>
 
 		<beginButton>
