@@ -70,6 +70,7 @@
 							pressed="true"
 							press="onFilterActivePressed"
 							tooltip="{i18n>tool}"
+							type="Emphasized"
 						/>
 					</OverflowToolbar>
 				</headerToolbar>

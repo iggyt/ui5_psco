@@ -37,7 +37,9 @@ sap.ui.define([
 				hasValidationErrors: false,
 				valid: true,
 				saveEnabled: false,
-				saveComment: false
+				saveComment: false,
+				percentWork: 70
+
 			});
 
 			this.getRouter().getRoute("confirm").attachPatternMatched(this._onObjectMatched, this);
@@ -273,6 +275,10 @@ sap.ui.define([
 		_getEntries: function () {
 
 			var oContext = this.getView().getBindingContext();
+			var arbei = oContext.getProperty("arbei");
+			var ismnw = oContext.getProperty("ismnw");
+			var percentage = ismnw / arbei * 100;
+			this.getView().getModel("confirmView").setProperty("/percentWork", percentage);
 			var _this = this;
 			var promiseA = this._readOData("to_confirmations", {
 				context: oContext

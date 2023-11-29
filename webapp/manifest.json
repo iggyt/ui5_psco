@@ -121,7 +121,7 @@
             },
             "routes": [
                 {
-                    "pattern": "",
+                    "pattern": "xyz",
                     "name": "master",
                     "target": [
                         "master",
@@ -156,6 +156,15 @@
                         "noData"
                     ],
                     "layout": "TwoColumnsMidExpanded"
+                },
+                {
+                    "pattern": "",
+                    "name": "emptyDetail",
+                    "target": [
+                        "master",
+                        "emptyDetail"
+                    ],
+                    "layout": "TwoColumnsMidExpanded"
                 }
             ],
             "targets": {
@@ -188,6 +197,12 @@
                 "noData": {
                     "viewName": "NoData",
                     "viewId": "noData",
+                    "viewLevel": 1,
+                    "controlAggregation": "midColumnPages"
+                },
+                "emptyDetail": {
+                    "viewName": "EmptyDetail",
+                    "viewId": "emptyDetail",
                     "viewLevel": 1,
                     "controlAggregation": "midColumnPages"
                 }

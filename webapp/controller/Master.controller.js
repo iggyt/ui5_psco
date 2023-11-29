@@ -47,6 +47,7 @@ sap.ui.define([
 			});
 
 			this.getRouter().getRoute("master").attachPatternMatched(this._onMasterMatched, this);
+			this.getRouter().getRoute("emptyDetail").attachPatternMatched(this._onMasterMatched, this);
 			this.getRouter().getRoute("object").attachPatternMatched(this._onOtherMatched, this);
 			this.getRouter().getRoute("confirm").attachPatternMatched(this._onOtherMatched, this);
 			this.getRouter().attachBypassed(this.onBypassed, this);
@@ -139,7 +140,8 @@ sap.ui.define([
 				title: this.getResourceBundle().getText("masterTitleCount", [0]),
 				noDataText: this.getResourceBundle().getText("masterListNoDataText"),
 				sortBy: "projpost1",
-				groupBy: "None"
+				groupBy: "None",
+				busy: true
 			});
 		},
 
@@ -161,6 +163,7 @@ sap.ui.define([
 					var projekte = this._createProjectList2(result.results);
 					this.getModel("masterView").setProperty("/projekte", projekte);
 					this._listLoaded = true;
+					this.getModel("masterView").setProperty("/busy", false);
 				}.bind(this)
 			});
 
@@ -172,7 +175,9 @@ sap.ui.define([
 					var projekte = this._createProjectList(result.results);
 					this.getModel("masterView").setProperty("/projekte", projekte);
 					this._listLoaded = true;
-				}.bind(this)
+					this.getModel("masterView").setProperty("/busy", false);
+				}.bind(this),
+				error: function () { this.getModel("masterView").setProperty("/busy", false); }.bind(this)
 			});
 
 		},

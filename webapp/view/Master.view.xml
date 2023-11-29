@@ -24,6 +24,7 @@
 				items="{
 					path: 'masterView>/projekte'
 				}"
+				busy="{masterView>/busy}"
 				busyIndicatorDelay="{masterView>/delay}"
 				noDataText="{masterView>/noDataText}"
 				mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}"

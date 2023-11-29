@@ -1,0 +1,14 @@
+<mvc:View
+	controllerName="com.ixlog.ui5pscdsconfirmation.controller.NotFound"
+	xmlns="sap.m"
+	xmlns:semantic="sap.f.semantic"
+	xmlns:footerbar="sap.ushell.ui.footerbar"
+	xmlns:mvc="sap.ui.core.mvc"
+>
+	<MessagePage
+		id="emptyDetail"
+		title="{i18n>emptyDetailTitle}"
+		text="{i18n>emptyDetailText}"
+		icon="sap-icon://document"
+	/>
+</mvc:View>
