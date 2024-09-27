@@ -10,7 +10,7 @@ server:
         ignoreCertError: false
         backend:
           - path: /sap
-            url: "https://apd.adv-app.com"
+            url: "https://adcdev.advapp.de"
             destination: APD
         ui5:
           path:

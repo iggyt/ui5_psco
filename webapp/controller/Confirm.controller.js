@@ -320,13 +320,25 @@ sap.ui.define([
 		},
 
 		createTlineItemT: function (b) {
-			var entry = {
-				icon: "sap-icon://notes",
-				title: this.getView().getModel("i18n").getResourceBundle().getText("note"),
-				date: b.tdldate,
-				time: b.tdltime,
-				userName: b.pstxthu,
-				text: b.pstext
+			var entry = {};
+			if (b.pstxtti === 'booking') {
+				entry = {
+					icon: "sap-icon://timesheet",
+					title: this.getView().getModel("i18n").getResourceBundle().getText("booking"),
+					date: b.tdldate,
+					time: b.tdltime,
+					userName: b.pstxthu,
+					text: b.pstext
+				};
+			} else {
+				entry = {
+					icon: "sap-icon://notes",
+					title: this.getView().getModel("i18n").getResourceBundle().getText("note"),
+					date: b.tdldate,
+					time: b.tdltime,
+					userName: b.pstxthu,
+					text: b.pstext
+				};
 			};
 			return entry;
 		},

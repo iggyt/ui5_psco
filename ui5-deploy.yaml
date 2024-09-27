@@ -15,11 +15,11 @@ builder:
       configuration:
         target:
           destination: APD
-          url: https://apd.adv-app.com
+          url: https://adcdev.advapp.de
           client: "100"
         app:
           name: /IXLOG/UI5_PSCO
           package: /IXLOG/UI5_PSCO
-          transport: APDK902960
+          transport: APDK906676
         exclude:
           - /test/
