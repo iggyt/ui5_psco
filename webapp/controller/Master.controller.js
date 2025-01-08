@@ -24,8 +24,8 @@ sap.ui.define([
 		/* =========================================================== */
 		onInit: function () {
 			var oList = this.byId("list"),
-				oViewModel = this._createViewModel(),
-				iOriginalBusyDelay = oList.getBusyIndicatorDelay();
+				oViewModel = this._createViewModel();
+				// iOriginalBusyDelay = oList.getBusyIndicatorDelay();
 
 			this._oList = oList;
 			this._oListFilterState = {
@@ -35,10 +35,10 @@ sap.ui.define([
 
 			this.setModel(oViewModel, "masterView");
 
-			oList.attachEventOnce("updateFinished", function () {
-				// Restore original busy indicator delay for the list
-				oViewModel.setProperty("/delay", iOriginalBusyDelay);
-			});
+			// oList.attachEventOnce("updateFinished", function () {
+			// 	// Restore original busy indicator delay for the list
+			// 	oViewModel.setProperty("/delay", iOriginalBusyDelay);
+			// });
 
 			this.getView().addEventDelegate({
 				onBeforeFirstShow: function () {
@@ -48,8 +48,8 @@ sap.ui.define([
 
 			this.getRouter().getRoute("master").attachPatternMatched(this._onMasterMatched, this);
 			// this.getRouter().getRoute("emptyDetail").attachPatternMatched(this._onMasterMatched, this);
-			this.getRouter().getRoute("object").attachPatternMatched(this._onOtherMatched, this);
-			this.getRouter().getRoute("confirm").attachPatternMatched(this._onOtherMatched, this);
+			// this.getRouter().getRoute("object").attachPatternMatched(this._onOtherMatched, this);
+			// this.getRouter().getRoute("confirm").attachPatternMatched(this._onOtherMatched, this);
 			this.getRouter().attachBypassed(this.onBypassed, this);
 		},
 
@@ -59,6 +59,8 @@ sap.ui.define([
 
 		onUpdateFinished: function (oEvent) {
 			this._updateListItemCount(oEvent.getParameter("total"));
+			this.getModel("masterView").setProperty("/busy", false);
+			this._listLoaded = true;
 			var oList = this.byId("list");
 			if (oList.getSelectedItems().length === 0 && oList.getItems().length > 0 && this._listLoaded) {
 				var firstProj = oList.getItems()[0];
@@ -86,9 +88,9 @@ sap.ui.define([
 			var bReplace = !Device.system.phone;
 			this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 			this.getRouter().navTo("object", {
-				objectId: oItem.getBindingContext("masterView").getProperty("pernr"),
-				objectId1: oItem.getBindingContext("masterView").getProperty("aplzl"),
-				objectId2: oItem.getBindingContext("masterView").getProperty("aufpl")
+				objectId: oItem.getBindingContext().getProperty("pernr"),
+				objectId1: oItem.getBindingContext().getProperty("aplzl"),
+				objectId2: oItem.getBindingContext().getProperty("aufpl")
 			}, bReplace);
 		},
 
@@ -120,15 +122,15 @@ sap.ui.define([
 			var akti = this.getView().getModel("i18n").getResourceBundle().getText("akti");
 			var _this = this;
 			if (oEvent.getSource().getPressed()) {
-				this.getModel("masterView").setProperty("/acti", "X");
+				_this._oList.getBinding("items").filter([]);
 				this.byId("filterButton").setText(all);
 				this.byId("aktuellerTitel").setText(akti);
-				_this._loadMasterList();
+				// this.getModel().refresh();
 			} else {
-				this.getModel("masterView").setProperty("/acti", "X");
+				_this._oList.getBinding("items").filter(new Filter("all", FilterOperator.EQ, "'X'"));
 				this.byId("filterButton").setText(akti);
 				this.byId("aktuellerTitel").setText(all);
-				_this._loadMasterList2();
+				// this.getModel().refresh();
 			}
 		},
 
@@ -148,81 +150,81 @@ sap.ui.define([
 		_onMasterMatched: function () {
 			//Set the layout property of the FCL control to 'OneColumn'
 			// this.getModel("appView").setProperty("/layout", "OneColumn");
-			this._loadMasterList();
+			// this._loadMasterList();
 		},
 
-		_onOtherMatched: function () {
-			if (!this._listLoaded) {
-				this._loadMasterList();
-			}
-		},
+		// _onOtherMatched: function () {
+		// 	if (!this._listLoaded) {
+		// 		this._loadMasterList();
+		// 	}
+		// },
 
-		_loadMasterList2: function () {
-			this.getModel().read("/ZPSUI5SRVOPS", {
-				success: function (result) {
-					var projekte = this._createProjectList2(result.results);
-					this.getModel("masterView").setProperty("/projekte", projekte);
-					this._listLoaded = true;
-					this.getModel("masterView").setProperty("/busy", false);
-				}.bind(this)
-			});
+		// _loadMasterList2: function () {
+		// 	this.getModel().read("/ZPSUI5SRVOPS", {
+		// 		success: function (result) {
+		// 			var projekte = this._createProjectList2(result.results);
+		// 			this.getModel("masterView").setProperty("/projekte", projekte);
+		// 			this._listLoaded = true;
+		// 			this.getModel("masterView").setProperty("/busy", false);
+		// 		}.bind(this)
+		// 	});
 
-		},
+		// },
 
-		_loadMasterList: function () {
-			this.getModel().read("/ZPSUI5SRVOPS", {
-				success: function (result) {
-					var projekte = this._createProjectList(result.results);
-					this.getModel("masterView").setProperty("/projekte", projekte);
-					this._listLoaded = true;
-					this.getModel("masterView").setProperty("/busy", false);
-				}.bind(this),
-				error: function () { this.getModel("masterView").setProperty("/busy", false); }.bind(this)
-			});
+		// _loadMasterList: function () {
+		// 	this.getModel().read("/ZPSUI5SRVOPS", {
+		// 		success: function (result) {
+		// 			var projekte = this._createProjectList(result.results);
+		// 			this.getModel("masterView").setProperty("/projekte", projekte);
+		// 			this._listLoaded = true;
+		// 			this.getModel("masterView").setProperty("/busy", false);
+		// 		}.bind(this),
+		// 		error: function () { this.getModel("masterView").setProperty("/busy", false); }.bind(this)
+		// 	});
 
-		},
-		_createProjectList: function (vorgaenge) {
-			var aProj = [];
-			var projectMap = {};
-			vorgaenge.forEach(function (vorgang) {
-				if (vorgang.akti === "X" && !projectMap[vorgang.pspid]) {
-					// if (!projectMap[vorgang.pspid]) {	
-					aProj.push(this._createProject(vorgang));
-					projectMap[vorgang.pspid] = true;
-				}
-			}.bind(this));
-			return aProj;
-		},
+		// },
+		// _createProjectList: function (vorgaenge) {
+		// 	var aProj = [];
+		// 	var projectMap = {};
+		// 	vorgaenge.forEach(function (vorgang) {
+		// 		if (vorgang.akti === "X" && !projectMap[vorgang.pspid]) {
+		// 			// if (!projectMap[vorgang.pspid]) {	
+		// 			aProj.push(this._createProject(vorgang));
+		// 			projectMap[vorgang.pspid] = true;
+		// 		}
+		// 	}.bind(this));
+		// 	return aProj;
+		// },
 
-		_createProjectList2: function (vorgaenge) {
-			var aProj = [];
-			var projectMap = {};
-			vorgaenge.forEach(function (vorgang) {
-				if (!projectMap[vorgang.pspid]) {
-					aProj.push(this._createProject(vorgang));
-					projectMap[vorgang.pspid] = true;
-				}
-			}.bind(this));
-			return aProj;
+		// _createProjectList2: function (vorgaenge) {
+		// 	var aProj = [];
+		// 	var projectMap = {};
+		// 	vorgaenge.forEach(function (vorgang) {
+		// 		if (!projectMap[vorgang.pspid]) {
+		// 			aProj.push(this._createProject(vorgang));
+		// 			projectMap[vorgang.pspid] = true;
+		// 		}
+		// 	}.bind(this));
+		// 	return aProj;
 
-		},
+		// },
 
 
-		_createProject: function (vorgang) {
-			return {
-				pspid: vorgang.pspid, //Projektdefinition
-				aufpl: vorgang.aufpl, //Plannummer Vorgänge
-				aplzl: vorgang.aplzl, //Zähler
-				pernr: vorgang.pernr,
-				projpost1: vorgang.projpost1, //PS: Kurzbeschreibung (erste Textzeile)
-				pstrt: vorgang.pstrt, //Eckstarttermin PSP-Element
-				pende: vorgang.pende, //Eckendtermin PSP-Element
-				vornr: vorgang.vornr, //Vorgangsnummer
-				prpspost1: vorgang.prpspost1, //PS: Kurzbeschreibung (erste Textzeile)
-				akti: vorgang.akti,
-				usr00: vorgang.usr00
-			};
-		},
+		// _createProject: function (vorgang) {
+		// 	return {
+		// 		pspid: vorgang.pspid, //Projektdefinition
+		// 		aufpl: vorgang.aufpl, //Plannummer Vorgänge
+		// 		aplzl: vorgang.aplzl, //Zähler
+		// 		pernr: vorgang.pernr,
+		// 		projpost1: vorgang.projpost1, //PS: Kurzbeschreibung (erste Textzeile)
+		// 		pstrt: vorgang.pstrt, //Eckstarttermin PSP-Element
+		// 		pende: vorgang.pende, //Eckendtermin PSP-Element
+		// 		vornr: vorgang.vornr, //Vorgangsnummer
+		// 		prpspost1: vorgang.prpspost1, //PS: Kurzbeschreibung (erste Textzeile)
+		// 		akti: vorgang.akti,
+		// 		usr00: vorgang.usr00
+		// 	};
+		// },
 
 		/**
 		 * Sets the item count on the master list header
@@ -242,24 +244,24 @@ sap.ui.define([
 		 * Internal helper method to apply both filter and search state together on the list binding
 		 * @private
 		 */
-		_applyFilterSearch: function () {
-			var aFilters = this._oListFilterState.aSearch.concat(this._oListFilterState.aFilter),
-				oViewModel = this.getModel("masterView");
-			this._oList.getBinding("items").filter(aFilters, "Application");
-			// changes the noDataText of the list in case there are no filter results
-			if (aFilters.length !== 0) {
-				oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataWithFilterOrSearchText"));
-			} else if (this._oListFilterState.aSearch.length > 0) {
-				// only reset the no data text to default when no new search was triggered
-				oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataText"));
-			}
-		},
+		// _applyFilterSearch: function () {
+		// 	var aFilters = this._oListFilterState.aSearch.concat(this._oListFilterState.aFilter),
+		// 		oViewModel = this.getModel("masterView");
+		// 	this._oList.getBinding("items").filter(aFilters, "Application");
+		// 	// changes the noDataText of the list in case there are no filter results
+		// 	if (aFilters.length !== 0) {
+		// 		oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataWithFilterOrSearchText"));
+		// 	} else if (this._oListFilterState.aSearch.length > 0) {
+		// 		// only reset the no data text to default when no new search was triggered
+		// 		oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataText"));
+		// 	}
+		// },
 
-		_updateFilterBar: function (sFilterBarText) {
-			var oViewModel = this.getModel("masterView");
-			oViewModel.setProperty("/isFilterBarVisible", (this._oListFilterState.aFilter.length > 0));
-			oViewModel.setProperty("/filterBarLabel", this.getResourceBundle().getText("masterFilterBarText", [sFilterBarText]));
-		}
+		// _updateFilterBar: function (sFilterBarText) {
+		// 	var oViewModel = this.getModel("masterView");
+		// 	oViewModel.setProperty("/isFilterBarVisible", (this._oListFilterState.aFilter.length > 0));
+		// 	oViewModel.setProperty("/filterBarLabel", this.getResourceBundle().getText("masterFilterBarText", [sFilterBarText]));
+		// }
 
 	});
 

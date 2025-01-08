@@ -22,10 +22,10 @@
 				width="auto"
 				class="sapFDynamicPageAlignContent"
 				items="{
-					path: 'masterView>/projekte'
+					path: '/ZPSUI5SRVPROJS'
 				}"
 				busy="{masterView>/busy}"
-				busyIndicatorDelay="{masterView>/delay}"
+				busyIndicatorDelay="150"
 				noDataText="{masterView>/noDataText}"
 				mode="{= ${device>/system/phone} ? 'None' : 'SingleSelectMaster'}"
 				growing="true"
@@ -53,26 +53,26 @@
 				<items>
 					<ObjectListItem
 						type="Navigation"
-						title="{masterView>projpost1}"
+						title="{projpost1}"
 					>
 						<attributes>
 							<!--<ObjectAttribute-->
 							<!--	text="{masterView>prpspost1}" />-->
 							<ObjectAttribute
 								title="{i18n>Projektdefinition}"
-								text="{masterView>pspid}"
+								text="{pspid}"
 							/>
 							<ObjectAttribute
 								title="{i18n>Projektstart}"
 								text="{
-									path: 'masterView>pstrt',
+									path: 'pstrt',
 									type: 'sap.ui.model.odata.type.Date'
 								}"
 							/>
 							<ObjectAttribute
 								title="{i18n>Projektende}"
 								text="{
-									path: 'masterView>pende',
+									path: 'pende',
 									type: 'sap.ui.model.odata.type.Date'
 								}"
 							/>
