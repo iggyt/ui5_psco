@@ -1,5 +1,5 @@
 <mvc:View
-	controllerName="com.ixlog.ui5pscdsconfirmation.controller.EmptyDetail"
+	controllerName="com.ixlog.ui5pscdsconfirmation.controller.NotFound"
 	xmlns="sap.m"
 	xmlns:mvc="sap.ui.core.mvc"
 >

@@ -47,7 +47,7 @@ sap.ui.define([
 			});
 
 			this.getRouter().getRoute("master").attachPatternMatched(this._onMasterMatched, this);
-			this.getRouter().getRoute("emptyDetail").attachPatternMatched(this._onMasterMatched, this);
+			// this.getRouter().getRoute("emptyDetail").attachPatternMatched(this._onMasterMatched, this);
 			this.getRouter().getRoute("object").attachPatternMatched(this._onOtherMatched, this);
 			this.getRouter().getRoute("confirm").attachPatternMatched(this._onOtherMatched, this);
 			this.getRouter().attachBypassed(this.onBypassed, this);
@@ -73,9 +73,9 @@ sap.ui.define([
 
 		},
 
-		onRefresh: function () {
-			this._oList.getBinding("items").refresh();
-		},
+		// onRefresh: function () {
+		// 	this._oList.getBinding("items").refresh();
+		// },
 
 
 		onSelectionChange: function (oEvent) {

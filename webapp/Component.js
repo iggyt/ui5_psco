@@ -3,9 +3,9 @@ sap.ui.define([
 	"sap/ui/Device",
 	"./model/models",
 	"./controller/ListSelector",
-	"./controller/ErrorHandler",
-	"sap/ui/model/json/JSONModel"
-], function (UIComponent, Device, models, ListSelector, ErrorHandler,JSONModel) {
+	"./controller/ErrorHandler"
+	// "sap/ui/model/json/JSONModel"
+], function (UIComponent, Device, models, ListSelector, ErrorHandler) {
 	"use strict";
 
 	return UIComponent.extend("com.ixlog.ui5pscdsconfirmation.Component", {
@@ -35,9 +35,9 @@ sap.ui.define([
 			// create the views based on the url/hash
 			this.getRouter().initialize();
 			
-			this.setModel(new JSONModel(), "global");
-			this.getModel("global").setProperty("/busy", false);
-			this.getModel("global").setProperty("/layout", "TwoColumnsBeginExpanded");
+			// this.setModel(new JSONModel(), "global");
+			// this.getModel("global").setProperty("/busy", false);
+			// this.getModel("global").setProperty("/layout", "TwoColumnsBeginExpanded");
 			
 			
 
