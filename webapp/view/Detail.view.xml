@@ -11,21 +11,21 @@
 		busyIndicatorDelay="{detailView>/delay}"
 	>
 		<semantic:titleHeading>
-			<Title text="{projpost1}" />
+			<Title text="{detailView>/project/projpost1}" />
 		</semantic:titleHeading>
 		<semantic:headerContent>
 			<!--<ObjectAttribute  title="Teilprojekt" text="{prpspost1}"/>-->
 			<ObjectAttribute
 				title="{i18n>Projektdefinition}"
-				text="{pspid}"
+				text="{detailView>/project/pspid}"
 			/>
 			<ObjectAttribute
 				title="{i18n>Systemstatus}"
-				text="{sttxt_proj}"
+				text="{detailView>/project/sttxt_proj}"
 			/>
 			<ObjectAttribute
 				title="{i18n>Anwenderstatus}"
-				text="{asttx_proj}"
+				text="{detailView>/project/asttx_proj}"
 			/>
 			<FlexBox
 				alignItems="Start"
@@ -53,7 +53,7 @@
 			<List
 				id="detailList"
 				items="{
-					path: '/ZPSUI5SRVOPS'
+					path: 'detailView>/operations'
 				}"
 			>
 				<headerToolbar>
@@ -78,27 +78,27 @@
 					<ObjectListItem
 						type="Navigation"
 						press=".onSelectionChange"
-						title="{ltxa1}"
-						highlight="{highlight}"
+						title="{detailView>ltxa1}"
+						highlight="{detailView>highlight}"
 					>
 						<attributes>
 							<ObjectAttribute
 								title="{i18n>AV}"
-								text="{aufnr}/{vornr}"
+								text="{detailView>aufnr}/{detailView>vornr}"
 							/>
-							<ObjectAttribute text="{posid} {prpspost1}" />
-							<ObjectAttribute text="{arbpl} {ktext}" />
+							<ObjectAttribute text="{detailView>posid} {detailView>prpspost1}" />
+							<ObjectAttribute text="{detailView>arbpl} {detailView>ktext}" />
 							<ObjectAttribute
 								title="{i18n>FS}"
 								text="{
-									path: 'fsavd',
+									path: 'detailView>fsavd',
 									type: 'sap.ui.model.odata.type.Date'
 								}"
 							/>
 							<ObjectAttribute
 								title="{i18n>FE}"
 								text="{
-									path: 'fsedd',
+									path: 'detailView>fsedd',
 									type: 'sap.ui.model.odata.type.Date'
 								}"
 							/>

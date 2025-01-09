@@ -90,7 +90,8 @@ sap.ui.define([
 			this.getRouter().navTo("object", {
 				objectId: oItem.getBindingContext().getProperty("pernr"),
 				objectId1: oItem.getBindingContext().getProperty("aplzl"),
-				objectId2: oItem.getBindingContext().getProperty("aufpl")
+				objectId2: oItem.getBindingContext().getProperty("aufpl"),
+				objectId3: oItem.getBindingContext().getProperty("pspid")
 			}, bReplace);
 		},
 

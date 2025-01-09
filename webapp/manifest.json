@@ -119,7 +119,7 @@
                     "layout": "TwoColumnsMidExpanded"
                 },
                 {
-                    "pattern": "ZPSUI5SRVOPS/{objectId},{objectId1},{objectId2}",
+                    "pattern": "ZPSUI5SRVOPS/{objectId},{objectId1},{objectId2},{objectId3}",
                     "name": "object",
                     "target": [
                         "master",
@@ -128,7 +128,7 @@
                     "layout": "TwoColumnsMidExpanded"
                 },
                 {
-                    "pattern": "ZPSUI5SRVCONF/{objectId},{objectId1},{objectId2}/to_confirmations",
+                    "pattern": "ZPSUI5SRVCONF/{objectId},{objectId1},{objectId2},{objectId3}/to_confirmations",
                     "name": "confirm",
                     "target": [
                         "master",

@@ -11,10 +11,10 @@ xmlns:core="sap.ui.core">
 		class="sapUiContentPadding" 
 		initialFocus="serialInput">
        <content>
-            <ObjectHeader title="{projpost1}" >
-                <ObjectAttribute title = "{i18n>Projektdefinition}" text="{pspid}"/>
-                <ObjectAttribute title="{i18n>Projektstart}" text="{path: 'pstrt', type:'sap.ui.model.odata.type.Date'}"/>
-                <ObjectAttribute title = "{i18n>Projektende}" text= "{path: 'pende', type:'sap.ui.model.odata.type.Date'}"/>
+            <ObjectHeader title="{detailView>/project/projpost1}" >
+                <ObjectAttribute title = "{i18n>Projektdefinition}" text="{detailView>/project/pspid}"/>
+                <ObjectAttribute title="{i18n>Projektstart}" text="{path: 'detailView>/project/pstrt', type:'sap.ui.model.odata.type.Date'}"/>
+                <ObjectAttribute title = "{i18n>Projektende}" text= "{path: 'detailView>/project/pende', type:'sap.ui.model.odata.type.Date'}"/>
             </ObjectHeader>
             
 			<List
