@@ -14,7 +14,6 @@
 			<Title text="{detailView>/project/projpost1}" />
 		</semantic:titleHeading>
 		<semantic:headerContent>
-			<!--<ObjectAttribute  title="Teilprojekt" text="{prpspost1}"/>-->
 			<ObjectAttribute
 				title="{i18n>Projektdefinition}"
 				text="{detailView>/project/pspid}"

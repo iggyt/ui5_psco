@@ -4,15 +4,10 @@ sap.ui.define([
 	"sap/ui/model/json/JSONModel",
 	"sap/ui/core/routing/History",
 	"sap/ui/model/Filter",
-	"sap/ui/model/Sorter",
 	"sap/ui/model/FilterOperator",
-	"sap/m/GroupHeaderListItem",
 	"sap/ui/Device",
-	"sap/ui/core/Fragment",
-	"sap/m/MessageBox",
-	"sap/m/MessageToast",
 	"../model/formatter"
-], function (BaseController, JSONModel, History, Filter, Sorter, FilterOperator, GroupHeaderListItem, Device, Fragment, MessageBox, MessageToast, formatter) {
+], function (BaseController, JSONModel, History, Filter, FilterOperator, Device, formatter) {
 	"use strict";
 
 	return BaseController.extend("com.ixlog.ui5pscdsconfirmation.controller.Master", {
@@ -25,7 +20,6 @@ sap.ui.define([
 		onInit: function () {
 			var oList = this.byId("list"),
 				oViewModel = this._createViewModel();
-				// iOriginalBusyDelay = oList.getBusyIndicatorDelay();
 
 			this._oList = oList;
 			this._oListFilterState = {
@@ -34,11 +28,6 @@ sap.ui.define([
 			};
 
 			this.setModel(oViewModel, "masterView");
-
-			// oList.attachEventOnce("updateFinished", function () {
-			// 	// Restore original busy indicator delay for the list
-			// 	oViewModel.setProperty("/delay", iOriginalBusyDelay);
-			// });
 
 			this.getView().addEventDelegate({
 				onBeforeFirstShow: function () {
@@ -74,11 +63,6 @@ sap.ui.define([
 			}
 
 		},
-
-		// onRefresh: function () {
-		// 	this._oList.getBinding("items").refresh();
-		// },
-
 
 		onSelectionChange: function (oEvent) {
 			this._showDetail(oEvent.getParameter("listItem") || oEvent.getSource());
@@ -126,12 +110,10 @@ sap.ui.define([
 				_this._oList.getBinding("items").filter([]);
 				this.byId("filterButton").setText(all);
 				this.byId("aktuellerTitel").setText(akti);
-				// this.getModel().refresh();
 			} else {
 				_this._oList.getBinding("items").filter(new Filter("all", FilterOperator.EQ, "'X'"));
 				this.byId("filterButton").setText(akti);
 				this.byId("aktuellerTitel").setText(all);
-				// this.getModel().refresh();
 			}
 		},
 
@@ -149,83 +131,8 @@ sap.ui.define([
 		},
 
 		_onMasterMatched: function () {
-			//Set the layout property of the FCL control to 'OneColumn'
-			// this.getModel("appView").setProperty("/layout", "OneColumn");
-			// this._loadMasterList();
+			
 		},
-
-		// _onOtherMatched: function () {
-		// 	if (!this._listLoaded) {
-		// 		this._loadMasterList();
-		// 	}
-		// },
-
-		// _loadMasterList2: function () {
-		// 	this.getModel().read("/ZPSUI5SRVOPS", {
-		// 		success: function (result) {
-		// 			var projekte = this._createProjectList2(result.results);
-		// 			this.getModel("masterView").setProperty("/projekte", projekte);
-		// 			this._listLoaded = true;
-		// 			this.getModel("masterView").setProperty("/busy", false);
-		// 		}.bind(this)
-		// 	});
-
-		// },
-
-		// _loadMasterList: function () {
-		// 	this.getModel().read("/ZPSUI5SRVOPS", {
-		// 		success: function (result) {
-		// 			var projekte = this._createProjectList(result.results);
-		// 			this.getModel("masterView").setProperty("/projekte", projekte);
-		// 			this._listLoaded = true;
-		// 			this.getModel("masterView").setProperty("/busy", false);
-		// 		}.bind(this),
-		// 		error: function () { this.getModel("masterView").setProperty("/busy", false); }.bind(this)
-		// 	});
-
-		// },
-		// _createProjectList: function (vorgaenge) {
-		// 	var aProj = [];
-		// 	var projectMap = {};
-		// 	vorgaenge.forEach(function (vorgang) {
-		// 		if (vorgang.akti === "X" && !projectMap[vorgang.pspid]) {
-		// 			// if (!projectMap[vorgang.pspid]) {	
-		// 			aProj.push(this._createProject(vorgang));
-		// 			projectMap[vorgang.pspid] = true;
-		// 		}
-		// 	}.bind(this));
-		// 	return aProj;
-		// },
-
-		// _createProjectList2: function (vorgaenge) {
-		// 	var aProj = [];
-		// 	var projectMap = {};
-		// 	vorgaenge.forEach(function (vorgang) {
-		// 		if (!projectMap[vorgang.pspid]) {
-		// 			aProj.push(this._createProject(vorgang));
-		// 			projectMap[vorgang.pspid] = true;
-		// 		}
-		// 	}.bind(this));
-		// 	return aProj;
-
-		// },
-
-
-		// _createProject: function (vorgang) {
-		// 	return {
-		// 		pspid: vorgang.pspid, //Projektdefinition
-		// 		aufpl: vorgang.aufpl, //Plannummer Vorgänge
-		// 		aplzl: vorgang.aplzl, //Zähler
-		// 		pernr: vorgang.pernr,
-		// 		projpost1: vorgang.projpost1, //PS: Kurzbeschreibung (erste Textzeile)
-		// 		pstrt: vorgang.pstrt, //Eckstarttermin PSP-Element
-		// 		pende: vorgang.pende, //Eckendtermin PSP-Element
-		// 		vornr: vorgang.vornr, //Vorgangsnummer
-		// 		prpspost1: vorgang.prpspost1, //PS: Kurzbeschreibung (erste Textzeile)
-		// 		akti: vorgang.akti,
-		// 		usr00: vorgang.usr00
-		// 	};
-		// },
 
 		/**
 		 * Sets the item count on the master list header
@@ -239,30 +146,7 @@ sap.ui.define([
 				sTitle = this.getResourceBundle().getText("masterTitleCount", [iTotalItems]);
 				this.getModel("masterView").setProperty("/title", sTitle);
 			}
-		},
-
-		/**
-		 * Internal helper method to apply both filter and search state together on the list binding
-		 * @private
-		 */
-		// _applyFilterSearch: function () {
-		// 	var aFilters = this._oListFilterState.aSearch.concat(this._oListFilterState.aFilter),
-		// 		oViewModel = this.getModel("masterView");
-		// 	this._oList.getBinding("items").filter(aFilters, "Application");
-		// 	// changes the noDataText of the list in case there are no filter results
-		// 	if (aFilters.length !== 0) {
-		// 		oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataWithFilterOrSearchText"));
-		// 	} else if (this._oListFilterState.aSearch.length > 0) {
-		// 		// only reset the no data text to default when no new search was triggered
-		// 		oViewModel.setProperty("/noDataText", this.getResourceBundle().getText("masterListNoDataText"));
-		// 	}
-		// },
-
-		// _updateFilterBar: function (sFilterBarText) {
-		// 	var oViewModel = this.getModel("masterView");
-		// 	oViewModel.setProperty("/isFilterBarVisible", (this._oListFilterState.aFilter.length > 0));
-		// 	oViewModel.setProperty("/filterBarLabel", this.getResourceBundle().getText("masterFilterBarText", [sFilterBarText]));
-		// }
+		}
 
 	});
 

@@ -56,8 +56,6 @@
 						title="{projpost1}"
 					>
 						<attributes>
-							<!--<ObjectAttribute-->
-							<!--	text="{masterView>prpspost1}" />-->
 							<ObjectAttribute
 								title="{i18n>Projektdefinition}"
 								text="{pspid}"
