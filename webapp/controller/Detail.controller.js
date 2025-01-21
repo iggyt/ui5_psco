@@ -67,18 +67,21 @@ sap.ui.define([
                     ],
                     success: function (oData) {
                         this.getModel("detailView").setProperty("/operations", oData.results);
-						var oProject = {
-							projpost1: oData.results[0].projpost1,
-							pspid: oData.results[0].pspid,
-							sttxt_proj: oData.results[0].sttxt_proj,
-							asttx_proj: oData.results[0].asttx_proj,
-							pstrt: oData.results[0].pstrt,
-							pende: oData.results[0].pende,
-							pernr: sObjectId,
-							aplzl: sObjectId1,
-                            aufpl: sObjectId2,
-                            pspid: sObjectId3
-						};
+						var oProject = {};
+						if (oData.results.length > 0) {
+							oProject = {
+								projpost1: oData.results[0].projpost1,
+								pspid: oData.results[0].pspid,
+								sttxt_proj: oData.results[0].sttxt_proj,
+								asttx_proj: oData.results[0].asttx_proj,
+								pstrt: oData.results[0].pstrt,
+								pende: oData.results[0].pende,
+								pernr: sObjectId,
+								aplzl: sObjectId1,
+								aufpl: sObjectId2,
+								pspid: sObjectId3
+							};
+						}
 						this.getModel("detailView").setProperty("/project", oProject);
 						this.getModel("detailView").setProperty("/busy", false);
                     }.bind(this),
