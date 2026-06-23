@@ -72,10 +72,10 @@ sap.ui.define([
 			var bReplace = !Device.system.phone;
 			this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 			this.getRouter().navTo("object", {
-				objectId: oItem.getBindingContext().getProperty("pernr"),
-				objectId1: oItem.getBindingContext().getProperty("aplzl"),
-				objectId2: oItem.getBindingContext().getProperty("aufpl"),
-				objectId3: oItem.getBindingContext().getProperty("pspid")
+				objectId: encodeURIComponent(oItem.getBindingContext().getProperty("pernr")),
+				objectId1: encodeURIComponent(oItem.getBindingContext().getProperty("aplzl")),
+				objectId2: encodeURIComponent(oItem.getBindingContext().getProperty("aufpl")),
+				objectId3: encodeURIComponent(oItem.getBindingContext().getProperty("pspid"))
 			}, bReplace);
 		},
 

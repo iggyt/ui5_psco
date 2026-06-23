@@ -50,10 +50,10 @@ sap.ui.define([
 		},
 
 		_onObjectMatched: function (oEvent) {
-			var sObjectId = oEvent.getParameter("arguments").objectId;
-			var sObjectId1 = oEvent.getParameter("arguments").objectId1;
-			var sObjectId2 = oEvent.getParameter("arguments").objectId2;
-			var sObjectId3 = oEvent.getParameter("arguments").objectId3;
+			var sObjectId = decodeURIComponent(oEvent.getParameter("arguments").objectId);
+			var sObjectId1 = decodeURIComponent(oEvent.getParameter("arguments").objectId1);
+			var sObjectId2 = decodeURIComponent(oEvent.getParameter("arguments").objectId2);
+			var sObjectId3 = decodeURIComponent(oEvent.getParameter("arguments").objectId3);
 			var active = this.getModel("detailView").getProperty("/active");
 			this.getModel("appView").setProperty("/layout", "TwoColumnsMidExpanded");
 			this.getModel().metadataLoaded().then(function () {
@@ -67,9 +67,7 @@ sap.ui.define([
                     ],
                     success: function (oData) {
                         this.getModel("detailView").setProperty("/operations", oData.results);
-						var oProject = {};
-						if (oData.results.length > 0) {
-							oProject = {
+						var oProject = {
 								projpost1: oData.results[0].projpost1,
 								pspid: oData.results[0].pspid,
 								sttxt_proj: oData.results[0].sttxt_proj,
@@ -81,7 +79,6 @@ sap.ui.define([
 								aufpl: sObjectId2,
 								pspid: sObjectId3
 							};
-						}
 						this.getModel("detailView").setProperty("/project", oProject);
 						this.getModel("detailView").setProperty("/busy", false);
                     }.bind(this),
@@ -179,10 +176,10 @@ sap.ui.define([
 		_toConfirm: function (oItem) {
 			this.getModel("appView").setProperty("/layout", "ThreeColumnsEndExpanded");
 			this.getRouter().navTo("confirm", {
-				objectId: this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/pernr"), 
-				objectId1: this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/aplzl"), 
-				objectId2: this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/aufpl"), 
-				objectId3: this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/pspid")
+				objectId: encodeURIComponent(this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/pernr")), 
+				objectId1: encodeURIComponent(this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/aplzl")), 
+				objectId2: encodeURIComponent(this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/aufpl")), 
+				objectId3: encodeURIComponent(this.getModel("detailView").getProperty(oItem.getBindingContextPath() + "/pspid"))
 			});
 		},
 
